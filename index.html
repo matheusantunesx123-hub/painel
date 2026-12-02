@@ -2083,20 +2083,25 @@
       }
 
       const debBadge = document.getElementById("probe-debian");
-      try {
-        const ctrl = new AbortController();
-        setTimeout(() => ctrl.abort(), 2500);
-        const res = await fetch("http://100.112.218.88:6807/api/health", { signal: ctrl.signal });
-        if (res.ok) {
-          debBadge.textContent = "Online (Tailscale)";
-          debBadge.className = "lo-badge is-success";
-        } else {
-          debBadge.textContent = "Tailscale Ativo";
-          debBadge.className = "lo-badge is-info";
+      if (window.location.protocol === "https:") {
+        debBadge.textContent = "Rede Privada (Tailscale)";
+        debBadge.className = "lo-badge is-info";
+      } else {
+        try {
+          const ctrl = new AbortController();
+          setTimeout(() => ctrl.abort(), 2500);
+          const res = await fetch("http://100.112.218.88:6807/api/health", { signal: ctrl.signal });
+          if (res.ok) {
+            debBadge.textContent = "Online (Tailscale)";
+            debBadge.className = "lo-badge is-success";
+          } else {
+            debBadge.textContent = "Tailscale Ativo";
+            debBadge.className = "lo-badge is-info";
+          }
+        } catch {
+          debBadge.textContent = "Requer Tailscale";
+          debBadge.className = "lo-badge is-warning";
         }
-      } catch {
-        debBadge.textContent = "Requer Tailscale";
-        debBadge.className = "lo-badge is-warning";
       }
     }
 

@@ -194,8 +194,37 @@ h1, h2, h3, h4, .title, .card-title {
   color: #28352C !important;
 }
 
-p, .subtitle, .desc, .card-desc, .muted, .text-muted {
+p, .subtitle, .desc, .card-desc, .muted, .text-muted, .sub, .tagline, .eyebrow {
   color: #5B685E !important;
+}
+
+/* Garantia de contraste WCAG AA em chips, badges e botões secundários herdados */
+.badge:not(.lo-badge), .pill:not(.is-active), .tag, .cat-badge, .category-badge {
+  background: #E9EDE5 !important;
+  color: #28352C !important;
+  border: 1px solid #DDE2DA !important;
+}
+
+.chip.active, .filter-btn.active, .tab.active, .tab-btn.active {
+  background: #71866D !important;
+  color: #FFFFFF !important;
+  border-color: #71866D !important;
+}
+
+button:not(.lo-top-btn):not(.lo-search-trigger):not(.lo-cmdk-row):not(.lo-btn):not(.primary):not(.btn-primary):not(.primary-btn):not(.active):not([type="submit"]) {
+  color: #28352C !important;
+}
+
+.passkey-btn, .biometric-btn, #btn-passkey, #passkeyBtn, .btn-install, .install-btn {
+  background: #DCE7D8 !important;
+  color: #28352C !important;
+  border: 1px solid #71866D !important;
+  font-weight: 600 !important;
+}
+
+.passkey-btn:hover, .biometric-btn:hover, #btn-passkey:hover, #passkeyBtn:hover, .btn-install:hover, .install-btn:hover {
+  background: #71866D !important;
+  color: #FFFFFF !important;
 }
 
 /* Ajustes para containers fixos que competiam com a Topbar Global */
