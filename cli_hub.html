@@ -3,43 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#080d0b" />
-  <title>CLI-Anything Hub · Área de Comando</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#F6F7F2" />
+  <title>CLI-Anything Hub · Light Organic OS</title>
+  <link rel="stylesheet" href="./design-system/light-organic.css" />
+  <link rel="stylesheet" href="./design-system/light-organic-compat.css" />
   <style>
     :root {
-      --bg: #080d0b;
-      --bg-surface: #0e1713;
-      --bg-surface-hover: #14211b;
-      --bg-surface-inset: #0a120e;
-      --border: rgba(173, 210, 189, 0.14);
-      --border-strong: rgba(173, 210, 189, 0.28);
-      --border-accent: rgba(92, 169, 135, 0.48);
-      --text: #e6efe9;
-      --muted: #98aba0;
-      --muted-dim: #6f8378;
-      --accent: #5ca987;
-      --accent-soft: #81c7a7;
-      --accent-tint: rgba(92, 169, 135, 0.12);
-      --ok: #68b891;
-      --ok-tint: rgba(104, 184, 145, 0.14);
-      --warn: #e0b36a;
-      --warn-tint: rgba(224, 179, 106, 0.14);
-      --danger: #e07b7b;
-      --danger-tint: rgba(224, 123, 123, 0.14);
-      --cta-bg: #dce6df;
-      --cta-fg: #08110c;
-      --radius-sm: 6px;
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --bg: #F6F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-hover: #F1F4EC;
+      --bg-surface-inset: #E9EDE5;
+      --border: #DDE2DA;
+      --border-strong: #C8D1C4;
+      --border-accent: #71866D;
+      --text: #28352C;
+      --muted: #5B685E;
+      --muted-dim: #748076;
+      --accent: #71866D;
+      --accent-soft: #4A5D47;
+      --accent-tint: #DCE7D8;
+      --ok: #2F6F4E;
+      --ok-tint: #E6F3EC;
+      --warn: #9A5B13;
+      --warn-tint: #FDF3E3;
+      --danger: #A63A3A;
+      --danger-tint: #FCEAEA;
+      --cta-bg: #71866D;
+      --cta-fg: #FFFFFF;
+      --radius-sm: 12px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { color-scheme: dark; }
+    html { color-scheme: light; }
 
     body {
       font-family: var(--font-sans);
@@ -1359,5 +1358,7 @@
 
     init();
   </script>
+  <script>window.LIGHT_ORGANIC_CONFIG = { appName: "CLI-Anything Hub (103 Ferramentas)", statusText: "Catálogo CLI" };</script>
+  <script src="./design-system/light-organic-shell.js"></script>
 </body>
 </html>

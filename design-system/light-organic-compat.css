@@ -1,0 +1,205 @@
+/* ==========================================================================
+   LIGHT ORGANIC OS — Camada de Padronização Segura para Aplicações Existentes
+   Converte tokens e superfícies escuras herdadas para a identidade clara
+   LIGHT ORGANIC OS (#F6F7F2 / #FFFFFF / #E9EDE5 / #DCE7D8 / #71866D / #28352C)
+   sem quebrar IDs, APIs, autenticação ou lógica de negócio.
+   ========================================================================== */
+
+html, body {
+  color-scheme: light !important;
+  background-color: #F6F7F2 !important;
+  background-image: none !important;
+  color: #28352C !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+body::before {
+  display: none !important;
+}
+
+/* Remapeia variáveis CSS comuns usadas em todo o ecossistema legado */
+:root {
+  --bg: #F6F7F2 !important;
+  --bg-main: #F6F7F2 !important;
+  --bg-base: #F6F7F2 !important;
+  --bg-dark: #F6F7F2 !important;
+  --bg-page: #F6F7F2 !important;
+  --bg-body: #F6F7F2 !important;
+  --bg-surface: #FFFFFF !important;
+  --bg-surface-hover: #F1F4EC !important;
+  --bg-surface-inset: #E9EDE5 !important;
+  --bg-card: #FFFFFF !important;
+  --card: #FFFFFF !important;
+  --card-bg: #FFFFFF !important;
+  --card-hover: #F1F4EC !important;
+  --surface: #FFFFFF !important;
+  --surface-2: #E9EDE5 !important;
+  --surface-alt: #E9EDE5 !important;
+  --panel: #FFFFFF !important;
+  --panel-bg: #FFFFFF !important;
+  --sidebar-bg: #FFFFFF !important;
+  --topbar-bg: #FFFFFF !important;
+  --input-bg: #FFFFFF !important;
+  --code-bg: #E9EDE5 !important;
+
+  --border: #DDE2DA !important;
+  --border-color: #DDE2DA !important;
+  --border-strong: #C8D1C4 !important;
+  --border-accent: #71866D !important;
+  --card-border: #DDE2DA !important;
+  --line: #DDE2DA !important;
+
+  --text: #28352C !important;
+  --text-main: #28352C !important;
+  --text-primary: #28352C !important;
+  --ink: #28352C !important;
+  --fg: #28352C !important;
+  --text-muted: #748076 !important;
+  --text-secondary: #5B685E !important;
+  --muted: #748076 !important;
+  --muted-dim: #748076 !important;
+  --subtext: #748076 !important;
+
+  --accent: #71866D !important;
+  --accent-2: #5E735A !important;
+  --accent-light: #5E735A !important;
+  --accent-soft: #DCE7D8 !important;
+  --accent-soft-text: #4A5D47 !important;
+  --accent-tint: #DCE7D8 !important;
+  --primary: #71866D !important;
+  --primary-hover: #5E735A !important;
+  --brand: #71866D !important;
+  --cta-bg: #71866D !important;
+  --cta-fg: #FFFFFF !important;
+
+  --ok: #2F6F4E !important;
+  --ok-soft: #E6F3EC !important;
+  --success: #2F6F4E !important;
+  --green: #2F6F4E !important;
+  --warn: #9A5B13 !important;
+  --warning: #9A5B13 !important;
+  --amber: #9A5B13 !important;
+  --danger: #A63A3A !important;
+  --danger-soft: #FCEAEA !important;
+  --error: #A63A3A !important;
+  --red: #A63A3A !important;
+  --blue: #37617A !important;
+  --cyan: #37617A !important;
+  --purple: #5C5470 !important;
+  --cf-orange: #71866D !important;
+  --cf-orange-glow: rgba(113, 134, 109, 0.16) !important;
+
+  --radius-sm: 12px !important;
+  --radius-md: 14px !important;
+  --radius-lg: 18px !important;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+/* Superfícies & Cards */
+.card, .panel, .box, .widget, .module-card, .stat-card, .metric-card,
+.device-card, .service-card, .modal-content, .modal-card, dialog, .drawer,
+.section-card, .kpi-card, .log-card, .auth-card, .login-box, .login-card {
+  background: #FFFFFF !important;
+  color: #28352C !important;
+  border: 1px solid #DDE2DA !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 8px rgba(40, 53, 44, 0.05) !important;
+}
+
+.sidebar, aside, .side-nav, .nav-panel {
+  background: #FFFFFF !important;
+  color: #28352C !important;
+  border-color: #DDE2DA !important;
+}
+
+/* Cabeçalhos internos das apps */
+header:not(.lo-topbar), .app-header, .page-header, .hero, .topbar:not(.lo-topbar) {
+  background: #FFFFFF !important;
+  color: #28352C !important;
+  border-color: #DDE2DA !important;
+  box-shadow: 0 2px 8px rgba(40, 53, 44, 0.04) !important;
+}
+
+/* Inputs, selects, textareas */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  background: #FFFFFF !important;
+  color: #28352C !important;
+  border: 1px solid #DDE2DA !important;
+  border-radius: 12px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #748076 !important;
+}
+
+/* Código, Logs, Terminais e Blocos Monospace */
+pre, code, .log-box, .terminal, .console, .output-box {
+  font-family: 'Geist Mono', ui-monospace, monospace !important;
+}
+
+pre, .log-box, .terminal, .console, .output-box {
+  background: #E9EDE5 !important;
+  color: #28352C !important;
+  border: 1px solid #DDE2DA !important;
+  border-radius: 12px !important;
+}
+
+code {
+  background: #E9EDE5 !important;
+  color: #28352C !important;
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+
+/* Tabelas */
+table {
+  border-color: #DDE2DA !important;
+}
+
+th {
+  background: #E9EDE5 !important;
+  color: #28352C !important;
+  border-color: #DDE2DA !important;
+}
+
+td {
+  color: #28352C !important;
+  border-color: #DDE2DA !important;
+}
+
+/* Botões padrão */
+button:not(.lo-top-btn):not(.lo-search-trigger):not(.lo-cmdk-row):not(.lo-btn),
+.btn:not(.lo-btn) {
+  border-radius: 12px !important;
+  transition: background 180ms ease, border-color 180ms ease, transform 150ms ease !important;
+}
+
+.btn-primary, button.primary, .primary-btn, button[type="submit"]:not(.lo-top-btn) {
+  background: #71866D !important;
+  border-color: #71866D !important;
+  color: #FFFFFF !important;
+}
+
+.btn-primary:hover, button.primary:hover, .primary-btn:hover, button[type="submit"]:not(.lo-top-btn):hover {
+  background: #5E735A !important;
+  border-color: #5E735A !important;
+}
+
+/* Títulos e textos claros herdados de dark mode */
+h1, h2, h3, h4, .title, .card-title {
+  color: #28352C !important;
+}
+
+p, .subtitle, .desc, .card-desc, .muted, .text-muted {
+  color: #5B685E !important;
+}
+
+/* Ajustes para containers fixos que competiam com a Topbar Global */
+.lo-has-topbar .app-shell,
+.lo-has-topbar .layout {
+  min-height: calc(100vh - 58px) !important;
+}

@@ -111,6 +111,18 @@
       "status": "ready"
     },
     {
+      "id": "central-celular-android",
+      "name": "Central Galaxy M22 (Controle & Arquivos)",
+      "role": "Espelhamento, Webcam, Mídia, Prints & Upload/Download",
+      "host": "Notebook Local",
+      "pretty_url": "notebook.local / galaxy-m22",
+      "description": "Painel Obsidiana-Esmeralda em tempo real do seu Galaxy M22 (USB, Wi-Fi ou Tailscale): telemetria, scrcpy/webcam/áudio, achar celular (KDE), notificações, apps e gerenciador de arquivos.",
+      "url": "http://localhost:8005/",
+      "category": "Servidores, Rede & Automação",
+      "icon": "smartphone",
+      "status": "ready"
+    },
+    {
       "id": "debian-browser-use",
       "name": "BrowserUse Studio v2.0 (Agente Web)",
       "role": "Robô que Navega em Sites 24h",
@@ -483,6 +495,18 @@
       "status": "ready"
     },
     {
+      "id": "debian-syncthing-celular",
+      "name": "Syncthing · Armazenamento Celular Android",
+      "role": "Sincronização 24/7 Celular -> FileBrowser Web",
+      "host": "Servidor Debian",
+      "pretty_url": "matheusserver / celular",
+      "description": "Sincroniza automaticamente fotos, downloads e documentos do seu celular Android com a pasta Celular_Android no Debian, acessível pela web mesmo com o PC desligado.",
+      "url": "http://100.112.218.88/celular",
+      "category": "Nuvem, Arquivos & Finanças",
+      "icon": "smartphone",
+      "status": "ready"
+    },
+    {
       "id": "bot-gastos-telegram",
       "name": "Painel & Bot de Gastos (@OrgfinanceiraBot)",
       "role": "Controle Financeiro Pessoal D1 SQL",
@@ -492,6 +516,30 @@
       "url": "https://projeto-snake-cloudflare.pages.dev/gastos",
       "category": "Nuvem, Arquivos & Finanças",
       "icon": "cloud",
+      "status": "ready"
+    },
+    {
+      "id": "debian-github-radar",
+      "name": "Radar GitHub · Caçador de Projetos",
+      "role": "Monitor de Repositórios Open-Source",
+      "host": "Servidor Debian",
+      "pretty_url": "matheusserver / radar",
+      "description": "Painel rodando 24h no Servidor Debian (porta 8096) para rastrear, filtrar e descobrir repositórios open-source relevantes no GitHub.",
+      "url": "http://100.112.218.88:8096/",
+      "category": "Sites & Projetos Web",
+      "icon": "globe",
+      "status": "ready"
+    },
+    {
+      "id": "debian-syncthing",
+      "name": "Syncthing · Sincronização Celular",
+      "role": "Sync P2P Automático do Android",
+      "host": "Servidor Debian",
+      "pretty_url": "matheusserver / syncthing",
+      "description": "Sincroniza automaticamente fotos, arquivos e pastas do celular Android com o Servidor Debian em rede criptografada sem nuvem paga.",
+      "url": "http://100.112.218.88:8384/",
+      "category": "Nuvem, Arquivos & Finanças",
+      "icon": "smartphone",
       "status": "ready"
     },
     {
@@ -600,6 +648,17 @@
       "url": "https://github.com/matheusantunesx123-hub",
       "category": "Sites & Projetos Web",
       "icon": "code",
+      "status": "ready"
+    },
+    {
+      "id": "cineindex-bot",
+      "name": "Cineindex Bot",
+      "role": "Módulo VPS Oracle",
+      "host": "VPS Oracle",
+      "description": "Módulo integrado na VPS Oracle (cineindex-bot).",
+      "url": "file:///C:/Users/mathe/Desktop/Projeto_Snake/03_Oracle_Projetos_PM2/cineindex-bot/PAINEL.md",
+      "category": "Servidores, Rede & Automação",
+      "icon": "server",
       "status": "ready"
     }
   ]
