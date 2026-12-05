@@ -216,6 +216,16 @@
       keywords: "chat antigravity ia conversas"
     },
     {
+      id: "whatsapp-hub",
+      name: "WhatsApp Intelligence Hub",
+      desc: "Central 24/7 do WhatsApp + IA e mídias",
+      url: "https://whatsapp.157-151-15-149.sslip.io/",
+      cat: "Inteligência",
+      host: "VPS Oracle",
+      icon: "message-square",
+      keywords: "whatsapp hub ia conversas grupos midias figurinhas"
+    },
+    {
       id: "prompt-studio",
       name: "Prompt Studio IA",
       desc: "Engenharia, auditoria e cadeia de prompts",
@@ -493,13 +503,26 @@
     const meta = detectAppMeta();
     if (meta.skipTopbar) return;
 
+    const cs = getComputedStyle(document.documentElement);
+    const themeLabel = (cs.getPropertyValue("--snake-theme-label").trim().replace(/^["']|["']$/g, "")) || "SNAKE OS";
+    const themeBg = cs.getPropertyValue("--lo-bg").trim();
+    if (themeBg) {
+      let metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (!metaTheme) {
+        metaTheme = document.createElement("meta");
+        metaTheme.name = "theme-color";
+        document.head.appendChild(metaTheme);
+      }
+      metaTheme.content = themeBg;
+    }
+
     document.body.classList.add("lo-has-topbar");
 
     // 1. TOPBAR
     const nav = document.createElement("header");
     nav.className = "lo-topbar";
     nav.setAttribute("role", "banner");
-    nav.setAttribute("aria-label", "Navegação global Light Organic OS");
+    nav.setAttribute("aria-label", `Navegação global ${themeLabel}`);
 
     const sidebarToggleHtml = meta.showSidebarToggle
       ? `<button type="button" class="lo-top-btn is-icon" id="lo-btn-sidebar" title="Alternar menu lateral" aria-label="Alternar menu lateral">${icon("menu", 16)}</button>`
@@ -511,7 +534,7 @@
         <a class="lo-brand" href="https://matheusantunesx123-hub.github.io/painel/" title="Ir para a Central de Comando">
           <span class="lo-brand-mark">${icon("leaf", 17)}</span>
           <span class="lo-brand-meta">
-            <span class="lo-brand-eyebrow">LIGHT ORGANIC OS</span>
+            <span class="lo-brand-eyebrow">${esc(themeLabel)}</span>
             <span class="lo-brand-name">${esc(meta.appName)}</span>
           </span>
         </a>
@@ -634,7 +657,7 @@
         <div class="lo-cmdk-list" id="lo-cmdk-list"></div>
         <div class="lo-cmdk-foot">
           <span>Use <strong>↑ ↓</strong> para navegar e <strong>Enter</strong> para abrir</span>
-          <span>Light Organic OS · ${ECOSYSTEM_APPS.length} destinos</span>
+          <span>${esc(themeLabel)} · ${ECOSYSTEM_APPS.length} destinos</span>
         </div>
       </div>
     `;

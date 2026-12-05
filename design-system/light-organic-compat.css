@@ -1,234 +1,275 @@
 /* ==========================================================================
-   LIGHT ORGANIC OS — Camada de Padronização Segura para Aplicações Existentes
-   Converte tokens e superfícies escuras herdadas para a identidade clara
-   LIGHT ORGANIC OS (#F6F7F2 / #FFFFFF / #E9EDE5 / #DCE7D8 / #71866D / #28352C)
-   sem quebrar IDs, APIs, autenticação ou lógica de negócio.
+   PROJETO SNAKE — Camada de Propagação Estética Universal (100% Tokens)
+   Mapeia automaticamente variáveis e seletores legados para o tema ativo em
+   light-organic.css (zero cores hardcoded — adapta-se a qualquer preset).
    ========================================================================== */
 
 html, body {
-  color-scheme: light !important;
-  background-color: #F6F7F2 !important;
+  color-scheme: var(--lo-color-scheme) !important;
+  background-color: var(--lo-bg) !important;
   background-image: none !important;
-  color: #28352C !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  color: var(--lo-text) !important;
+  font-family: var(--lo-font-sans) !important;
 }
 
-body::before {
-  display: none !important;
-}
-
-/* Remapeia variáveis CSS comuns usadas em todo o ecossistema legado */
+/* Remapeia variáveis CSS comuns usadas em painéis e sites existentes */
 :root {
-  --bg: #F6F7F2 !important;
-  --bg-main: #F6F7F2 !important;
-  --bg-base: #F6F7F2 !important;
-  --bg-dark: #F6F7F2 !important;
-  --bg-page: #F6F7F2 !important;
-  --bg-body: #F6F7F2 !important;
-  --bg-surface: #FFFFFF !important;
-  --bg-surface-hover: #F1F4EC !important;
-  --bg-surface-inset: #E9EDE5 !important;
-  --bg-card: #FFFFFF !important;
-  --card: #FFFFFF !important;
-  --card-bg: #FFFFFF !important;
-  --card-hover: #F1F4EC !important;
-  --surface: #FFFFFF !important;
-  --surface-2: #E9EDE5 !important;
-  --surface-alt: #E9EDE5 !important;
-  --panel: #FFFFFF !important;
-  --panel-bg: #FFFFFF !important;
-  --sidebar-bg: #FFFFFF !important;
-  --topbar-bg: #FFFFFF !important;
-  --input-bg: #FFFFFF !important;
-  --code-bg: #E9EDE5 !important;
+  --bg: var(--lo-bg) !important;
+  --bg-main: var(--lo-bg) !important;
+  --bg-base: var(--lo-bg) !important;
+  --bg-dark: var(--lo-bg) !important;
+  --bg-page: var(--lo-bg) !important;
+  --bg-body: var(--lo-bg) !important;
+  --canvas: var(--lo-bg) !important;
+  --inset: var(--lo-surface-2) !important;
+  --bg-surface: var(--lo-surface) !important;
+  --bg-surface-hover: var(--lo-surface-hover) !important;
+  --bg-surface-inset: var(--lo-surface-2) !important;
+  --bg-card: var(--lo-surface) !important;
+  --card: var(--lo-surface) !important;
+  --card-bg: var(--lo-surface) !important;
+  --card-hover: var(--lo-surface-hover) !important;
+  --surface: var(--lo-surface) !important;
+  --surface-2: var(--lo-surface-2) !important;
+  --surface-alt: var(--lo-surface-2) !important;
+  --surface-hover: var(--lo-surface-hover) !important;
+  --panel: var(--lo-surface) !important;
+  --panel-bg: var(--lo-surface) !important;
+  --sidebar-bg: var(--lo-surface) !important;
+  --topbar-bg: var(--lo-topbar-bg) !important;
+  --input-bg: var(--lo-surface) !important;
+  --code-bg: var(--lo-surface-2) !important;
 
-  --border: #DDE2DA !important;
-  --border-color: #DDE2DA !important;
-  --border-strong: #C8D1C4 !important;
-  --border-accent: #71866D !important;
-  --card-border: #DDE2DA !important;
-  --line: #DDE2DA !important;
+  --border: var(--lo-border) !important;
+  --border-color: var(--lo-border) !important;
+  --border-strong: var(--lo-border-strong) !important;
+  --border-accent: var(--lo-accent) !important;
+  --card-border: var(--lo-border) !important;
+  --line: var(--lo-border) !important;
 
-  --text: #28352C !important;
-  --text-main: #28352C !important;
-  --text-primary: #28352C !important;
-  --ink: #28352C !important;
-  --fg: #28352C !important;
-  --text-muted: #748076 !important;
-  --text-secondary: #5B685E !important;
-  --muted: #748076 !important;
-  --muted-dim: #748076 !important;
-  --subtext: #748076 !important;
+  --text: var(--lo-text) !important;
+  --text-main: var(--lo-text) !important;
+  --text-primary: var(--lo-text) !important;
+  --ink: var(--lo-text) !important;
+  --fg: var(--lo-text) !important;
+  --text-muted: var(--lo-text-muted) !important;
+  --text-secondary: var(--lo-text-secondary) !important;
+  --muted: var(--lo-text-secondary) !important;
+  --muted-dim: var(--lo-text-muted) !important;
+  --subtext: var(--lo-text-secondary) !important;
 
-  --accent: #71866D !important;
-  --accent-2: #5E735A !important;
-  --accent-light: #5E735A !important;
-  --accent-soft: #DCE7D8 !important;
-  --accent-soft-text: #4A5D47 !important;
-  --accent-tint: #DCE7D8 !important;
-  --primary: #71866D !important;
-  --primary-hover: #5E735A !important;
-  --brand: #71866D !important;
-  --cta-bg: #71866D !important;
-  --cta-fg: #FFFFFF !important;
+  --accent: var(--lo-accent) !important;
+  --accent-2: var(--lo-accent-hover) !important;
+  --accent-bright: var(--lo-accent-strong) !important;
+  --accent-light: var(--lo-accent-strong) !important;
+  --accent-soft: var(--lo-selection) !important;
+  --accent-soft-text: var(--lo-accent-text) !important;
+  --accent-tint: var(--lo-selection) !important;
+  --accent-ink: var(--lo-accent-fg) !important;
+  --primary: var(--lo-accent) !important;
+  --primary-hover: var(--lo-accent-hover) !important;
+  --brand: var(--lo-accent) !important;
+  --cta-bg: var(--lo-accent) !important;
+  --cta-fg: var(--lo-accent-fg) !important;
 
-  --ok: #2F6F4E !important;
-  --ok-soft: #E6F3EC !important;
-  --success: #2F6F4E !important;
-  --green: #2F6F4E !important;
-  --warn: #9A5B13 !important;
-  --warning: #9A5B13 !important;
-  --amber: #9A5B13 !important;
-  --danger: #A63A3A !important;
-  --danger-soft: #FCEAEA !important;
-  --error: #A63A3A !important;
-  --red: #A63A3A !important;
-  --blue: #37617A !important;
-  --cyan: #37617A !important;
-  --purple: #5C5470 !important;
-  --cf-orange: #71866D !important;
-  --cf-orange-glow: rgba(113, 134, 109, 0.16) !important;
+  --ok: var(--lo-success) !important;
+  --ok-soft: var(--lo-success-bg) !important;
+  --success: var(--lo-success) !important;
+  --green: var(--lo-success) !important;
+  --accent-green: var(--lo-success) !important;
+  --warn: var(--lo-warning) !important;
+  --warning: var(--lo-warning) !important;
+  --amber: var(--lo-warning) !important;
+  --danger: var(--lo-danger) !important;
+  --danger-soft: var(--lo-danger-bg) !important;
+  --error: var(--lo-danger) !important;
+  --red: var(--lo-danger) !important;
+  --blue: var(--lo-info) !important;
+  --accent-blue: var(--lo-info) !important;
+  --cyan: var(--lo-info) !important;
+  --purple: var(--lo-accent-strong) !important;
+  --cf-orange: var(--lo-accent) !important;
+  --cf-orange-glow: var(--lo-selection) !important;
 
-  --radius-sm: 12px !important;
-  --radius-md: 14px !important;
-  --radius-lg: 18px !important;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  --radius-sm: var(--lo-radius-sm) !important;
+  --radius-md: var(--lo-radius-md) !important;
+  --radius-lg: var(--lo-radius-lg) !important;
+  --font-display: var(--lo-font-display) !important;
+  --font-sans: var(--lo-font-sans) !important;
+  --font-mono: var(--lo-font-mono) !important;
 }
 
 /* Superfícies & Cards */
 .card, .panel, .box, .widget, .module-card, .stat-card, .metric-card,
 .device-card, .service-card, .modal-content, .modal-card, dialog, .drawer,
-.section-card, .kpi-card, .log-card, .auth-card, .login-box, .login-card {
-  background: #FFFFFF !important;
-  color: #28352C !important;
-  border: 1px solid #DDE2DA !important;
-  border-radius: 16px !important;
-  box-shadow: 0 2px 8px rgba(40, 53, 44, 0.05) !important;
+.section-card, .kpi-card, .log-card, .auth-card, .login-box, .login-card,
+.filme, .projeto, .evento-card, .form-container, .table-container, .feature-card,
+.glass-card, .site-card, .track-card, .album-card, .decade-card, .timeline-card {
+  background: var(--lo-surface) !important;
+  color: var(--lo-text) !important;
+  border: 1px solid var(--lo-border) !important;
+  border-radius: var(--lo-radius-md) !important;
+  box-shadow: var(--lo-shadow-sm) !important;
 }
 
 .sidebar, aside, .side-nav, .nav-panel {
-  background: #FFFFFF !important;
-  color: #28352C !important;
-  border-color: #DDE2DA !important;
+  background: var(--lo-surface) !important;
+  color: var(--lo-text) !important;
+  border-color: var(--lo-border) !important;
 }
 
-/* Cabeçalhos internos das apps */
-header:not(.lo-topbar), .app-header, .page-header, .hero, .topbar:not(.lo-topbar) {
-  background: #FFFFFF !important;
-  color: #28352C !important;
-  border-color: #DDE2DA !important;
-  box-shadow: 0 2px 8px rgba(40, 53, 44, 0.04) !important;
+/* Cabeçalhos & Rodapés internos */
+header:not(.lo-topbar):not(.site-header),
+.app-header, .page-header, .hero, .topbar:not(.lo-topbar),
+footer:not(.lo-cmdk-foot) {
+  background: var(--lo-surface) !important;
+  color: var(--lo-text) !important;
+  border-color: var(--lo-border) !important;
+  box-shadow: var(--lo-shadow-xs) !important;
+}
+
+header.site-header {
+  background: var(--lo-topbar-bg) !important;
+  color: var(--lo-text) !important;
+  border-bottom: 1px solid var(--lo-border) !important;
 }
 
 /* Inputs, selects, textareas */
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 select,
 textarea {
-  background: #FFFFFF !important;
-  color: #28352C !important;
-  border: 1px solid #DDE2DA !important;
-  border-radius: 12px !important;
+  background: var(--lo-surface-2) !important;
+  color: var(--lo-text) !important;
+  border: 1px solid var(--lo-border-strong) !important;
+  border-radius: var(--lo-radius-sm) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--lo-accent) !important;
+  box-shadow: 0 0 0 3px var(--lo-focus-ring) !important;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #748076 !important;
+  color: var(--lo-text-muted) !important;
 }
 
 /* Código, Logs, Terminais e Blocos Monospace */
 pre, code, .log-box, .terminal, .console, .output-box {
-  font-family: 'Geist Mono', ui-monospace, monospace !important;
+  font-family: var(--lo-font-mono) !important;
 }
 
 pre, .log-box, .terminal, .console, .output-box {
-  background: #E9EDE5 !important;
-  color: #28352C !important;
-  border: 1px solid #DDE2DA !important;
-  border-radius: 12px !important;
+  background: var(--lo-surface-2) !important;
+  color: var(--lo-text) !important;
+  border: 1px solid var(--lo-border) !important;
+  border-radius: var(--lo-radius-sm) !important;
 }
 
 code {
-  background: #E9EDE5 !important;
-  color: #28352C !important;
+  background: var(--lo-surface-2) !important;
+  color: var(--lo-accent-text) !important;
   border-radius: 6px;
   padding: 1px 5px;
 }
 
 /* Tabelas */
 table {
-  border-color: #DDE2DA !important;
+  border-color: var(--lo-border) !important;
 }
 
 th {
-  background: #E9EDE5 !important;
-  color: #28352C !important;
-  border-color: #DDE2DA !important;
+  background: var(--lo-surface-2) !important;
+  color: var(--lo-text) !important;
+  border-color: var(--lo-border) !important;
 }
 
 td {
-  color: #28352C !important;
-  border-color: #DDE2DA !important;
+  color: var(--lo-text) !important;
+  border-color: var(--lo-divider) !important;
+}
+
+/* Links */
+a:not(.lo-brand):not(.lo-top-btn):not(.lo-btn):not(.lo-launcher-item):not(.btn):not(.button):not(.sb-item) {
+  color: var(--lo-accent-text);
 }
 
 /* Botões padrão */
-button:not(.lo-top-btn):not(.lo-search-trigger):not(.lo-cmdk-row):not(.lo-btn),
-.btn:not(.lo-btn) {
-  border-radius: 12px !important;
-  transition: background 180ms ease, border-color 180ms ease, transform 150ms ease !important;
+button:not(.lo-top-btn):not(.lo-search-trigger):not(.lo-cmdk-row):not(.lo-btn):not(.sb-item),
+.btn:not(.lo-btn),
+.button {
+  border-radius: var(--lo-radius-sm) !important;
+  transition: background var(--lo-dur-fast) var(--lo-ease), border-color var(--lo-dur-fast) var(--lo-ease), transform var(--lo-dur-fast) var(--lo-ease) !important;
 }
 
-.btn-primary, button.primary, .primary-btn, button[type="submit"]:not(.lo-top-btn) {
-  background: #71866D !important;
-  border-color: #71866D !important;
-  color: #FFFFFF !important;
+.btn-primary, button.primary, .primary-btn, button[type="submit"]:not(.lo-top-btn), .btn-cta {
+  background: var(--lo-accent) !important;
+  border-color: var(--lo-accent) !important;
+  color: var(--lo-accent-fg) !important;
+  font-weight: 600 !important;
 }
 
-.btn-primary:hover, button.primary:hover, .primary-btn:hover, button[type="submit"]:not(.lo-top-btn):hover {
-  background: #5E735A !important;
-  border-color: #5E735A !important;
+.btn-primary:hover, button.primary:hover, .primary-btn:hover, button[type="submit"]:not(.lo-top-btn):hover, .btn-cta:hover {
+  background: var(--lo-accent-hover) !important;
+  border-color: var(--lo-accent-hover) !important;
 }
 
-/* Títulos e textos claros herdados de dark mode */
+/* Títulos e textos */
 h1, h2, h3, h4, .title, .card-title {
-  color: #28352C !important;
+  font-family: var(--lo-font-display) !important;
+  color: var(--lo-text) !important;
+  letter-spacing: -0.02em;
 }
 
 p, .subtitle, .desc, .card-desc, .muted, .text-muted, .sub, .tagline, .eyebrow {
-  color: #5B685E !important;
+  color: var(--lo-text-secondary) !important;
 }
 
-/* Garantia de contraste WCAG AA em chips, badges e botões secundários herdados */
+hr {
+  border-color: var(--lo-divider) !important;
+}
+
+/* Garantia de contraste em chips, badges e botões secundários */
 .badge:not(.lo-badge), .pill:not(.is-active), .tag, .cat-badge, .category-badge {
-  background: #E9EDE5 !important;
-  color: #28352C !important;
-  border: 1px solid #DDE2DA !important;
+  background: var(--lo-surface-2) !important;
+  color: var(--lo-text) !important;
+  border: 1px solid var(--lo-border) !important;
 }
 
-.chip.active, .filter-btn.active, .tab.active, .tab-btn.active {
-  background: #71866D !important;
-  color: #FFFFFF !important;
-  border-color: #71866D !important;
+.chip.active, .filter-btn.active, .tab.active, .tab-btn.active, nav.abas button.active {
+  background: var(--lo-accent) !important;
+  color: var(--lo-accent-fg) !important;
+  border-color: var(--lo-accent) !important;
+  font-weight: 600 !important;
 }
 
-button:not(.lo-top-btn):not(.lo-search-trigger):not(.lo-cmdk-row):not(.lo-btn):not(.primary):not(.btn-primary):not(.primary-btn):not(.active):not([type="submit"]) {
-  color: #28352C !important;
+button:not(.lo-top-btn):not(.lo-search-trigger):not(.lo-cmdk-row):not(.lo-btn):not(.primary):not(.btn-primary):not(.primary-btn):not(.btn-cta):not(.active):not([type="submit"]):not(.sb-item) {
+  background: var(--lo-surface-2) !important;
+  color: var(--lo-text) !important;
+  border: 1px solid var(--lo-border) !important;
+}
+
+button:not(.lo-top-btn):not(.lo-search-trigger):not(.lo-cmdk-row):not(.lo-btn):not(.primary):not(.btn-primary):not(.primary-btn):not(.btn-cta):not(.active):not([type="submit"]):not(.sb-item):hover {
+  background: var(--lo-surface-hover) !important;
+  border-color: var(--lo-border-strong) !important;
 }
 
 .passkey-btn, .biometric-btn, #btn-passkey, #passkeyBtn, .btn-install, .install-btn {
-  background: #DCE7D8 !important;
-  color: #28352C !important;
-  border: 1px solid #71866D !important;
+  background: var(--lo-selection) !important;
+  color: var(--lo-accent-text) !important;
+  border: 1px solid var(--lo-accent) !important;
   font-weight: 600 !important;
 }
 
 .passkey-btn:hover, .biometric-btn:hover, #btn-passkey:hover, #passkeyBtn:hover, .btn-install:hover, .install-btn:hover {
-  background: #71866D !important;
-  color: #FFFFFF !important;
+  background: var(--lo-accent) !important;
+  color: var(--lo-accent-fg) !important;
 }
 
 /* Ajustes para containers fixos que competiam com a Topbar Global */
 .lo-has-topbar .app-shell,
 .lo-has-topbar .layout {
-  min-height: calc(100vh - 58px) !important;
+  min-height: calc(100vh - var(--lo-topbar-h)) !important;
 }

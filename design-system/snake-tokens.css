@@ -1,0 +1,146 @@
+/* ==========================================================================
+   SNAKE TOKENS — Fonte Única de Tokens CSS do Ecossistema (Gerado)
+   Tema Ativo: Obsidian Signal (v2.0.0)
+   Para alterar o tema de TODOS os sites, edite theme-config.json / presets/
+   e rode: python C:\Users\mathe\Desktop\Projeto_Snake\scripts\sync_global_theme.py --apply
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+/* === SNAKE_ACTIVE_TOKENS_START === */
+:root {
+  --snake-theme-id: "obsidian-signal";
+  --snake-theme-label: "OBSIDIAN SIGNAL";
+  --lo-color-scheme: dark;
+  --lo-grain-opacity: 0.024;
+
+  /* Superfícies & Fundo */
+  --lo-bg: #0A0C0B;
+  --lo-surface: #131715;
+  --lo-surface-2: #181D1B;
+  --lo-surface-hover: #1E2421;
+  --lo-selection: rgba(46, 158, 102, 0.14);
+  --lo-selection-border: rgba(46, 158, 102, 0.34);
+  --lo-topbar-bg: rgba(14, 17, 16, 0.88);
+  --lo-backdrop: rgba(4, 6, 5, 0.72);
+  --lo-skeleton-mid: #1E2421;
+
+  /* Acento Botânico Esmeralda */
+  --lo-accent: #2E9E66;
+  --lo-accent-hover: #37B274;
+  --lo-accent-strong: #6AD29C;
+  --lo-accent-text: #6AD29C;
+  --lo-accent-soft: rgba(46, 158, 102, 0.12);
+  --lo-accent-fg: #07120C;
+  --lo-focus-ring: rgba(46, 158, 102, 0.25);
+  --lo-brand-grad-1: #2E9E66;
+  --lo-brand-grad-2: #1F7A4D;
+  --lo-brand-shadow: rgba(46, 158, 102, 0.28);
+
+  /* Tipografia & Hierarquia de Texto */
+  --lo-text: #F0F2F0;
+  --lo-text-secondary: #9CA6A0;
+  --lo-text-muted: #68736D;
+
+  /* Bordas & Divisores Sutis */
+  --lo-border: rgba(240, 242, 240, 0.08);
+  --lo-border-strong: rgba(240, 242, 240, 0.16);
+  --lo-divider: rgba(240, 242, 240, 0.068);
+
+  /* Estados Semânticos */
+  --lo-success: #34B374;
+  --lo-success-bg: rgba(52, 179, 116, 0.12);
+  --lo-success-border: rgba(52, 179, 116, 0.28);
+
+  --lo-warning: #DDA03B;
+  --lo-warning-bg: rgba(221, 160, 59, 0.12);
+  --lo-warning-border: rgba(221, 160, 59, 0.28);
+
+  --lo-danger: #DF6464;
+  --lo-danger-bg: rgba(223, 100, 100, 0.12);
+  --lo-danger-border: rgba(223, 100, 100, 0.28);
+
+  --lo-info: #6298C8;
+  --lo-info-bg: rgba(98, 152, 200, 0.12);
+  --lo-info-border: rgba(98, 152, 200, 0.28);
+
+  /* Tipografia */
+  --lo-font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --lo-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --lo-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --lo-text-xs: 0.75rem;
+  --lo-text-sm: 0.84rem;
+  --lo-text-base: 0.9375rem;
+  --lo-text-lg: 1.0625rem;
+  --lo-text-xl: 1.25rem;
+  --lo-text-2xl: 1.55rem;
+
+  /* Raios */
+  --lo-radius-xs: 8px;
+  --lo-radius-sm: 12px;
+  --lo-radius-md: 14px;
+  --lo-radius-lg: 18px;
+  --lo-radius-pill: 999px;
+
+  /* Sombras */
+  --lo-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --lo-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.34), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --lo-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.44), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --lo-shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+
+  /* Layout & Movimento */
+  --lo-topbar-h: 58px;
+  --lo-sidebar-w: 256px;
+  --lo-sidebar-collapsed-w: 72px;
+  --lo-container-max: 1320px;
+  --lo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lo-dur-fast: 140ms;
+  --lo-dur-base: 210ms;
+  --lo-dur-slow: 250ms;
+
+  /* Tokens Espelhados Obsidian Signal (--os-*) para Apps Nativos como WhatsApp Hub */
+  --os-canvas: #0A0C0B;
+  --os-base: #0E1110;
+  --os-surface: #131715;
+  --os-elevated: #181D1B;
+  --os-hover: #1E2421;
+  --os-active: #232B27;
+  --os-accent: #2E9E66;
+  --os-accent-hover: #37B274;
+  --os-accent-pressed: #268655;
+  --os-accent-text: #6AD29C;
+  --os-accent-soft: rgba(46, 158, 102, 0.12);
+  --os-accent-ring: rgba(46, 158, 102, 0.34);
+  --os-text: #F0F2F0;
+  --os-text-secondary: #9CA6A0;
+  --os-text-tertiary: #68736D;
+  --os-text-inverse: #07120C;
+  --os-hairline: rgba(240, 242, 240, 0.068);
+  --os-hairline-strong: rgba(240, 242, 240, 0.13);
+  --os-hairline-accent: rgba(46, 158, 102, 0.28);
+  --os-ok: #34B374;
+  --os-ok-bg: rgba(52, 179, 116, 0.12);
+  --os-warn: #DDA03B;
+  --os-warn-bg: rgba(221, 160, 59, 0.12);
+  --os-danger: #DF6464;
+  --os-danger-bg: rgba(223, 100, 100, 0.12);
+  --os-info: #6298C8;
+  --os-info-bg: rgba(98, 152, 200, 0.12);
+}
+/* === SNAKE_ACTIVE_TOKENS_END === */
+
+html {
+  color-scheme: var(--lo-color-scheme);
+  background-color: var(--lo-bg);
+  color: var(--lo-text);
+}
+
+body {
+  background-color: var(--lo-bg);
+  color: var(--lo-text);
+}
+
+body::before {
+  opacity: var(--lo-grain-opacity) !important;
+}

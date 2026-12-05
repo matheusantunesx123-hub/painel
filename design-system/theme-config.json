@@ -1,0 +1,11 @@
+{
+  "active_theme": "obsidian-signal",
+  "theme_display_name": "Obsidian Signal",
+  "version": "2.0.0",
+  "cache_bust": "2",
+  "cdn_base": "https://matheusantunesx123-hub.github.io/painel/design-system",
+  "presets": [
+    "obsidian-signal",
+    "light-organic"
+  ]
+}

@@ -1,90 +1,133 @@
 /* ==========================================================================
-   LIGHT ORGANIC OS — Design System Global Compartilhado (v1.0)
-   Identidade Visual Permanente · Ecossistema Projeto Snake (Matheus Gabriel)
-   Paleta: Fundo #F6F7F2 | Superfície #FFFFFF | Secundária #E9EDE5 |
-           Seleção #DCE7D8 | Destaque Sálvia #71866D | Texto #28352C / #748076 |
-           Bordas #DDE2DA
-   Tipografia: Inter (UI) + Geist Mono (Técnico / IPs / Métricas / Logs)
+   PROJETO SNAKE — Design System Global Compartilhado (100% Orientado a Tokens)
+   Tema Ativo Injetado Automaticamente via sync_global_theme.py
+   Fontes: Manrope (Display) + Inter (UI) + Geist Mono (Técnico)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 
+/* === SNAKE_ACTIVE_TOKENS_START === */
 :root {
-  /* Core Palette Tokens */
-  --lo-bg: #F6F7F2;
-  --lo-surface: #FFFFFF;
-  --lo-surface-2: #E9EDE5;
-  --lo-surface-hover: #F1F4EC;
-  --lo-selection: #DCE7D8;
-  --lo-accent: #71866D;
-  --lo-accent-hover: #5E735A;
-  --lo-accent-strong: #4A5D47;
-  --lo-accent-soft: #EBF1E8;
-  --lo-accent-fg: #FFFFFF;
+  --snake-theme-id: "obsidian-signal";
+  --snake-theme-label: "OBSIDIAN SIGNAL";
+  --lo-color-scheme: dark;
+  --lo-grain-opacity: 0.024;
 
-  /* Typography Colors */
-  --lo-text: #28352C;
-  --lo-text-secondary: #5B685E;
-  --lo-text-muted: #748076;
+  /* Superfícies & Fundo */
+  --lo-bg: #0A0C0B;
+  --lo-surface: #131715;
+  --lo-surface-2: #181D1B;
+  --lo-surface-hover: #1E2421;
+  --lo-selection: rgba(46, 158, 102, 0.14);
+  --lo-selection-border: rgba(46, 158, 102, 0.34);
+  --lo-topbar-bg: rgba(14, 17, 16, 0.88);
+  --lo-backdrop: rgba(4, 6, 5, 0.72);
+  --lo-skeleton-mid: #1E2421;
 
-  /* Borders & Dividers */
-  --lo-border: #DDE2DA;
-  --lo-border-strong: #C8D1C4;
-  --lo-divider: rgba(40, 53, 44, 0.08);
+  /* Acento Botânico Esmeralda */
+  --lo-accent: #2E9E66;
+  --lo-accent-hover: #37B274;
+  --lo-accent-strong: #6AD29C;
+  --lo-accent-text: #6AD29C;
+  --lo-accent-soft: rgba(46, 158, 102, 0.12);
+  --lo-accent-fg: #07120C;
+  --lo-focus-ring: rgba(46, 158, 102, 0.25);
+  --lo-brand-grad-1: #2E9E66;
+  --lo-brand-grad-2: #1F7A4D;
+  --lo-brand-shadow: rgba(46, 158, 102, 0.28);
 
-  /* Semantic Status Tokens (WCAG AA compliant, non-color-only paired with icons) */
-  --lo-success: #2F6F4E;
-  --lo-success-bg: #E6F3EC;
-  --lo-success-border: #BFE0CE;
+  /* Tipografia & Hierarquia de Texto */
+  --lo-text: #F0F2F0;
+  --lo-text-secondary: #9CA6A0;
+  --lo-text-muted: #68736D;
 
-  --lo-warning: #9A5B13;
-  --lo-warning-bg: #FDF3E3;
-  --lo-warning-border: #EED5AE;
+  /* Bordas & Divisores Sutis */
+  --lo-border: rgba(240, 242, 240, 0.08);
+  --lo-border-strong: rgba(240, 242, 240, 0.16);
+  --lo-divider: rgba(240, 242, 240, 0.068);
 
-  --lo-danger: #A63A3A;
-  --lo-danger-bg: #FCEAEA;
-  --lo-danger-border: #EFC6C6;
+  /* Estados Semânticos */
+  --lo-success: #34B374;
+  --lo-success-bg: rgba(52, 179, 116, 0.12);
+  --lo-success-border: rgba(52, 179, 116, 0.28);
 
-  --lo-info: #37617A;
-  --lo-info-bg: #EAF3F8;
-  --lo-info-border: #C4DCE9;
+  --lo-warning: #DDA03B;
+  --lo-warning-bg: rgba(221, 160, 59, 0.12);
+  --lo-warning-border: rgba(221, 160, 59, 0.28);
 
-  /* Typography Scale */
+  --lo-danger: #DF6464;
+  --lo-danger-bg: rgba(223, 100, 100, 0.12);
+  --lo-danger-border: rgba(223, 100, 100, 0.28);
+
+  --lo-info: #6298C8;
+  --lo-info-bg: rgba(98, 152, 200, 0.12);
+  --lo-info-border: rgba(98, 152, 200, 0.28);
+
+  /* Tipografia */
+  --lo-font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --lo-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --lo-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --lo-text-xs: 0.75rem;    /* 12px */
-  --lo-text-sm: 0.84rem;    /* ~13.5px */
-  --lo-text-base: 0.9375rem;/* 15px */
-  --lo-text-lg: 1.0625rem;  /* 17px */
-  --lo-text-xl: 1.25rem;    /* 20px */
-  --lo-text-2xl: 1.55rem;   /* ~25px */
+  --lo-text-xs: 0.75rem;
+  --lo-text-sm: 0.84rem;
+  --lo-text-base: 0.9375rem;
+  --lo-text-lg: 1.0625rem;
+  --lo-text-xl: 1.25rem;
+  --lo-text-2xl: 1.55rem;
 
-  /* Radii (12px - 18px organic system) */
+  /* Raios */
   --lo-radius-xs: 8px;
   --lo-radius-sm: 12px;
   --lo-radius-md: 14px;
   --lo-radius-lg: 18px;
   --lo-radius-pill: 999px;
 
-  /* Elevation & Shadows (subtle, organic) */
-  --lo-shadow-xs: 0 1px 2px rgba(40, 53, 44, 0.04);
-  --lo-shadow-sm: 0 2px 8px rgba(40, 53, 44, 0.05), 0 1px 2px rgba(40, 53, 44, 0.03);
-  --lo-shadow-md: 0 8px 24px rgba(40, 53, 44, 0.08), 0 2px 6px rgba(40, 53, 44, 0.04);
-  --lo-shadow-lg: 0 18px 44px rgba(40, 53, 44, 0.12), 0 4px 12px rgba(40, 53, 44, 0.05);
+  /* Sombras */
+  --lo-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --lo-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.34), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --lo-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.44), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --lo-shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
 
-  /* Spacing & Layout */
+  /* Layout & Movimento */
   --lo-topbar-h: 58px;
   --lo-sidebar-w: 256px;
   --lo-sidebar-collapsed-w: 72px;
   --lo-container-max: 1320px;
-
-  /* Motion (150ms - 250ms smooth) */
   --lo-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --lo-dur-fast: 150ms;
+  --lo-dur-fast: 140ms;
   --lo-dur-base: 210ms;
   --lo-dur-slow: 250ms;
+
+  /* Tokens Espelhados Obsidian Signal (--os-*) para Apps Nativos como WhatsApp Hub */
+  --os-canvas: #0A0C0B;
+  --os-base: #0E1110;
+  --os-surface: #131715;
+  --os-elevated: #181D1B;
+  --os-hover: #1E2421;
+  --os-active: #232B27;
+  --os-accent: #2E9E66;
+  --os-accent-hover: #37B274;
+  --os-accent-pressed: #268655;
+  --os-accent-text: #6AD29C;
+  --os-accent-soft: rgba(46, 158, 102, 0.12);
+  --os-accent-ring: rgba(46, 158, 102, 0.34);
+  --os-text: #F0F2F0;
+  --os-text-secondary: #9CA6A0;
+  --os-text-tertiary: #68736D;
+  --os-text-inverse: #07120C;
+  --os-hairline: rgba(240, 242, 240, 0.068);
+  --os-hairline-strong: rgba(240, 242, 240, 0.13);
+  --os-hairline-accent: rgba(46, 158, 102, 0.28);
+  --os-ok: #34B374;
+  --os-ok-bg: rgba(52, 179, 116, 0.12);
+  --os-warn: #DDA03B;
+  --os-warn-bg: rgba(221, 160, 59, 0.12);
+  --os-danger: #DF6464;
+  --os-danger-bg: rgba(223, 100, 100, 0.12);
+  --os-info: #6298C8;
+  --os-info-bg: rgba(98, 152, 200, 0.12);
 }
+/* === SNAKE_ACTIVE_TOKENS_END === */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -96,7 +139,7 @@
 }
 
 html {
-  color-scheme: light;
+  color-scheme: var(--lo-color-scheme);
   background-color: var(--lo-bg);
   color: var(--lo-text);
   font-family: var(--lo-font-sans);
@@ -104,10 +147,31 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+  background-color: var(--lo-bg);
+  color: var(--lo-text);
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--lo-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 ::selection {
   background: var(--lo-selection);
   color: var(--lo-text);
 }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--lo-border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--lo-border-strong); }
 
 /* Focus Accessibility */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
@@ -128,9 +192,9 @@ html {
   left: 0;
   right: 0;
   height: var(--lo-topbar-h);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--lo-topbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--lo-border);
   display: flex;
   align-items: center;
@@ -190,12 +254,12 @@ html {
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: linear-gradient(145deg, #7E947A 0%, #5F745B 100%);
-  color: #FFFFFF;
+  background: linear-gradient(145deg, var(--lo-brand-grad-1) 0%, var(--lo-brand-grad-2) 100%);
+  color: var(--lo-accent-fg);
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(113, 134, 109, 0.28);
+  box-shadow: 0 2px 8px var(--lo-brand-shadow);
 }
 
 .lo-brand-meta {
@@ -210,11 +274,12 @@ html {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--lo-accent);
+  color: var(--lo-accent-text);
   line-height: 1.1;
 }
 
 .lo-brand-name {
+  font-family: var(--lo-font-display);
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--lo-text);
@@ -244,7 +309,7 @@ html {
 }
 
 .lo-search-trigger:hover {
-  background: var(--lo-surface);
+  background: var(--lo-surface-2);
   border-color: var(--lo-border-strong);
   color: var(--lo-text);
 }
@@ -314,6 +379,7 @@ html {
   background: var(--lo-accent);
   border-color: var(--lo-accent);
   color: var(--lo-accent-fg);
+  font-weight: 600;
 }
 
 .lo-top-btn.is-primary:hover {
@@ -399,6 +465,7 @@ html {
 }
 
 .lo-popover-title {
+  font-family: var(--lo-font-display);
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--lo-text);
@@ -421,7 +488,7 @@ html {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--lo-accent);
+  color: var(--lo-accent-text);
   padding: 0 4px;
 }
 
@@ -456,7 +523,7 @@ html {
   border-radius: 10px;
   background: var(--lo-surface);
   border: 1px solid var(--lo-border);
-  color: var(--lo-accent);
+  color: var(--lo-accent-text);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -495,9 +562,9 @@ html {
 .lo-cmdk-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(40, 53, 44, 0.28);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: var(--lo-backdrop);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   z-index: 9998;
   display: none;
   align-items: flex-start;
@@ -531,7 +598,7 @@ html {
   padding: 14px 16px;
   border-bottom: 1px solid var(--lo-border);
   background: var(--lo-surface);
-  color: var(--lo-accent);
+  color: var(--lo-accent-text);
 }
 
 .lo-cmdk-input {
@@ -587,7 +654,7 @@ html {
 .lo-cmdk-row:hover,
 .lo-cmdk-row.is-selected {
   background: var(--lo-selection);
-  border-color: rgba(113, 134, 109, 0.28);
+  border-color: var(--lo-selection-border);
 }
 
 .lo-cmdk-row-left {
@@ -755,7 +822,7 @@ html {
 .lo-textarea:focus {
   outline: none;
   border-color: var(--lo-accent);
-  box-shadow: 0 0 0 3px rgba(113, 134, 109, 0.16);
+  box-shadow: 0 0 0 3px var(--lo-focus-ring);
 }
 
 .lo-badge {
@@ -772,7 +839,7 @@ html {
   color: var(--lo-text-secondary);
 }
 
-.lo-badge.is-sage    { background: var(--lo-selection); border-color: rgba(113,134,109,0.3); color: var(--lo-accent-strong); }
+.lo-badge.is-sage    { background: var(--lo-selection); border-color: var(--lo-selection-border); color: var(--lo-accent-strong); }
 .lo-badge.is-success { background: var(--lo-success-bg); border-color: var(--lo-success-border); color: var(--lo-success); }
 .lo-badge.is-warning { background: var(--lo-warning-bg); border-color: var(--lo-warning-border); color: var(--lo-warning); }
 .lo-badge.is-danger  { background: var(--lo-danger-bg); border-color: var(--lo-danger-border); color: var(--lo-danger); }
@@ -846,7 +913,7 @@ html {
 }
 
 .lo-skeleton {
-  background: linear-gradient(90deg, var(--lo-surface-2) 25%, #F2F5EE 50%, var(--lo-surface-2) 75%);
+  background: linear-gradient(90deg, var(--lo-surface-2) 25%, var(--lo-skeleton-mid) 50%, var(--lo-surface-2) 75%);
   background-size: 200% 100%;
   animation: loShimmer 1.4s infinite linear;
   border-radius: var(--lo-radius-xs);

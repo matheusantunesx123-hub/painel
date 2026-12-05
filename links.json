@@ -519,18 +519,6 @@
       "status": "ready"
     },
     {
-      "id": "debian-github-radar",
-      "name": "Radar GitHub · Caçador de Projetos",
-      "role": "Monitor de Repositórios Open-Source",
-      "host": "Servidor Debian",
-      "pretty_url": "matheusserver / radar",
-      "description": "Painel rodando 24h no Servidor Debian (porta 8096) para rastrear, filtrar e descobrir repositórios open-source relevantes no GitHub.",
-      "url": "http://100.112.218.88:8096/",
-      "category": "Sites & Projetos Web",
-      "icon": "globe",
-      "status": "ready"
-    },
-    {
       "id": "debian-syncthing",
       "name": "Syncthing · Sincronização Celular",
       "role": "Sync P2P Automático do Android",
@@ -659,6 +647,18 @@
       "url": "file:///C:/Users/mathe/Desktop/Projeto_Snake/03_Oracle_Projetos_PM2/cineindex-bot/PAINEL.md",
       "category": "Servidores, Rede & Automação",
       "icon": "server",
+      "status": "ready"
+    },
+    {
+      "id": "whatsapp-intelligence-hub",
+      "name": "WhatsApp Intelligence Hub",
+      "role": "Central Inteligente do WhatsApp + IA",
+      "host": "VPS Oracle",
+      "pretty_url": "snake.cloud / whatsapp",
+      "description": "Central web 24/7 na nuvem para gerenciar conversas, grupos, figurinhas, mídias, buscas avançadas, automações e comandos por IA no WhatsApp via Baileys.",
+      "url": "https://whatsapp.157-151-15-149.sslip.io",
+      "category": "IA & Agentes",
+      "icon": "brain",
       "status": "ready"
     }
   ]
