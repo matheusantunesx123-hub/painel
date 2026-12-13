@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0C0B" />
+  <title>Atalhos do iPhone · Projeto Snake OS</title>
+  <link rel="stylesheet" href="./design-system/light-organic.css?v=2" />
+  <style>
+    body { background: var(--lo-bg); color: var(--lo-text); margin: 0; }
+    .page-wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 56px; display: flex; flex-direction: column; gap: 18px; }
+    .form-card { background: var(--lo-surface); border: 1px solid var(--lo-border); border-radius: var(--lo-radius-lg); padding: 26px; box-shadow: var(--lo-shadow-sm); display: flex; flex-direction: column; gap: 14px; }
+    .form-card h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+    .form-card p { color: var(--lo-text-secondary); margin: 0; line-height: 1.55; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--lo-text); margin-bottom: 6px; }
+    textarea { min-height: 96px; resize: vertical; }
+    .buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+    .status { min-height: 22px; font-size: 0.85rem; color: var(--lo-success); font-weight: 500; }
+    .note { background: var(--lo-surface-2); border: 1px solid var(--lo-border); border-left: 4px solid var(--lo-accent); border-radius: var(--lo-radius-sm); padding: 14px 16px; font-size: 0.86rem; color: var(--lo-text-secondary); line-height: 1.55; }
+    .note a { color: var(--lo-accent-strong); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <script>window.LIGHT_ORGANIC_CONFIG = { appName: "Atalhos iOS & PWA", statusText: "iPhone / iPad" };</script>
+  <main class="page-wrap">
+    <nav class="lo-breadcrumb" aria-label="Caminho">
+      <a href="./index.html">Central de Comando</a>
+      <span>/</span>
+      <a href="./controle-pc.html">Snake Bridge</a>
+      <span>/</span>
+      <span>Atalhos do iPhone</span>
+    </nav>
+
+    <section class="form-card">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="lo-badge is-sage">Automação iOS</span>
+        <span class="lo-badge">Tailscale &amp; Safari PWA</span>
+      </div>
+      <h1>Atalhos do iPhone</h1>
+      <p>Escolha um atalho que já existe no app Atalhos do iOS e abra-o diretamente pelo iPhone, com suporte a envio de texto como entrada.</p>
+
+      <div>
+        <label for="name">Nome exato do atalho</label>
+        <input class="lo-input" id="name" placeholder="Ex.: Registrar nota" autocomplete="off" />
+      </div>
+
+      <div>
+        <label for="input">Texto de entrada (opcional)</label>
+        <textarea class="lo-textarea" id="input" placeholder="Texto que o atalho receberá"></textarea>
+      </div>
+
+      <div class="buttons">
+        <a class="lo-btn is-primary" id="launch" href="shortcuts://">Abrir no Atalhos</a>
+        <button class="lo-btn" id="copy" type="button">Copiar link</button>
+        <a class="lo-btn is-ghost" href="./index.html">&larr; Central de Comando</a>
+      </div>
+
+      <div class="status" id="status" role="status"></div>
+
+      <div class="note">
+        <strong>SiYuan Notes &amp; Snake Hub no iPhone (Safari PWA + Atalhos):</strong><br />
+        1. <strong>Web Apps via Tailscale:</strong> <a href="http://100.112.218.88:6806/">SiYuan Editor (:6806)</a> · <a href="http://100.112.218.88:6807/">SiYuan Snake Hub (:6807)</a> — toque em <em>Compartilhar &rarr; Adicionar à Tela de Início</em> no Safari.<br />
+        2. <strong>Captura Rápida iOS &rarr; SiYuan:</strong> No app Atalhos, use <em>Obter Conteúdo da URL</em> com método <code class="lo-mono">POST</code> para <code class="lo-mono">http://100.112.218.88:6807/api/siyuan/quick-note</code>, cabeçalho <code class="lo-mono">X-Hub-Token</code> e JSON <code class="lo-mono">{"title":"Nota iPhone","content":"[Entrada]","source":"iphone-atalhos"}</code>.
+      </div>
+
+      <div class="note">
+        <strong>Limite do iPhone sem Mac:</strong> executa fluxos já configurados no app Atalhos. No iPhone, toque em "Abrir no Atalhos" e confirme a execução quando o iOS solicitar.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const nameEl = document.querySelector('#name');
+    const inputEl = document.querySelector('#input');
+    const launchEl = document.querySelector('#launch');
+    const statusEl = document.querySelector('#status');
+    function makeUrl() {
+      const n = nameEl.value.trim();
+      if (!n) return 'shortcuts://';
+      const q = new URLSearchParams({ name: n });
+      if (inputEl.value) { q.set('input', 'text'); q.set('text', inputEl.value); }
+      return 'shortcuts://run-shortcut?' + q.toString();
+    }
+    function refresh() { launchEl.href = makeUrl(); }
+    nameEl.addEventListener('input', refresh);
+    inputEl.addEventListener('input', refresh);
+    document.querySelector('#copy').addEventListener('click', async () => {
+      if (!nameEl.value.trim()) { statusEl.textContent = 'Digite o nome exato do atalho primeiro.'; return; }
+      try {
+        await navigator.clipboard.writeText(makeUrl());
+        statusEl.textContent = 'Link copiado para a área de transferência.';
+        if (window.loToast) window.loToast('Link do atalho copiado!', 'success');
+      } catch {
+        statusEl.textContent = makeUrl();
+      }
+    });
+    launchEl.addEventListener('click', (e) => {
+      if (!nameEl.value.trim()) {
+        e.preventDefault();
+        statusEl.textContent = 'Digite o nome exato do atalho primeiro.';
+      }
+    });
+  </script>
+  <script src="./design-system/light-organic-shell.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0C0B" />
+  <title>Snake Workstation v3.0 · Projeto Snake OS</title>
+  <link rel="stylesheet" href="./design-system/light-organic.css?v=2" />
+  <style>
+    body { background: var(--lo-bg); color: var(--lo-text); margin: 0; }
+    .page-wrap { max-width: 900px; margin: 0 auto; padding: 28px 18px 56px; display: flex; flex-direction: column; gap: 18px; }
+    .hero-card { background: var(--lo-surface); border: 1px solid var(--lo-border); border-radius: var(--lo-radius-lg); padding: 24px; box-shadow: var(--lo-shadow-sm); display: flex; flex-direction: column; gap: 10px; }
+    .hero-card h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+    .hero-card p { color: var(--lo-text-secondary); line-height: 1.55; margin: 0; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .info-card h2 { font-size: 1rem; font-weight: 600; margin: 0 0 8px; }
+    .info-card p, .info-card li { font-size: 0.88rem; color: var(--lo-text-secondary); line-height: 1.55; }
+    .info-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    pre { font-family: var(--lo-font-mono); font-size: 0.82rem; background: var(--lo-surface-2); border: 1px solid var(--lo-border); border-radius: var(--lo-radius-sm); padding: 14px; overflow-x: auto; margin: 10px 0 0; color: var(--lo-text); }
+  </style>
+</head>
+<body>
+  <script>window.LIGHT_ORGANIC_CONFIG = { appName: "Snake Workstation Desktop", statusText: "App Local" };</script>
+  <main class="page-wrap">
+    <nav class="lo-breadcrumb" aria-label="Caminho">
+      <a href="./index.html">Central de Comando</a>
+      <span>/</span>
+      <span>Snake Workstation v3.0</span>
+    </nav>
+
+    <section class="hero-card">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="lo-badge is-sage">Notebook Local</span>
+        <span class="lo-badge">Python · PySide6 · QtWebEngine</span>
+      </div>
+      <h1>Snake Workstation v3.0 (Suíte Desktop)</h1>
+      <p>Aplicativo desktop nativo instalado no seu notebook Windows que reúne todos os painéis da nuvem, do servidor Debian e do ambiente local em uma janela unificada na estética Light Organic OS, com medidores de CPU/RAM e terminal SSH integrado.</p>
+      <div class="actions">
+        <a class="lo-btn is-primary" href="./index.html">&larr; Voltar para a Central de Comando</a>
+        <a class="lo-btn" href="https://157-151-15-149.sslip.io/" target="_blank" rel="noopener noreferrer">Abrir Painel Oracle</a>
+      </div>
+    </section>
+
+    <div class="info-grid">
+      <section class="lo-card info-card">
+        <h2>Como Abrir no Notebook</h2>
+        <ul>
+          <li>Clique duas vezes no atalho <strong>Snake Workstation</strong> na Área de Trabalho.</li>
+          <li>Localização na pasta raiz unificada: <code class="lo-mono">Projeto_Snake\14_Snake_Desktop_App</code></li>
+        </ul>
+      </section>
+      <section class="lo-card info-card">
+        <h2>Recursos Integrados</h2>
+        <ul>
+          <li>Módulos web fundidos sem barra de navegador externa.</li>
+          <li>Telemetria SSH ao vivo da VPS Oracle e Servidor Debian.</li>
+          <li>Live Tail de logs PM2/Docker e console rápido SSH.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="lo-card info-card">
+      <h2>Comando de Execução Direta</h2>
+      <pre>python "C:\Users\mathe\Desktop\Projeto_Snake\14_Snake_Desktop_App\main.py"</pre>
+    </section>
+  </main>
+  <script src="./design-system/light-organic-shell.js?v=2"></script>
+</body>
+</html>

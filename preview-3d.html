@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-type="software">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F3F4F0" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <title>Central de Comando · Alabaster &amp; Mineral 3D (Tema Claro)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;450;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Paleta Alabaster & Mineral 3D (Tema Claro Premium) */
+      --tm-canvas: #F3F4F0;
+      --tm-alabaster: #F1F2ED;
+      --tm-surface: #FFFFFF;
+      --tm-surface-2: #EAECE6;
+      --tm-surface-hover: #E3E7DF;
+
+      /* Transparências & Glassmorphism Claro Moderado */
+      --tm-glass: rgba(255, 255, 255, 0.72);
+      --tm-glass-border: rgba(255, 255, 255, 0.88);
+      --tm-hairline: rgba(22, 30, 26, 0.075);
+      --tm-hairline-strong: rgba(22, 30, 26, 0.13);
+      --tm-hairline-emerald: rgba(31, 122, 76, 0.22);
+
+      /* Verde Esmeralda, Verde Musgo, Grafite & Cinza Mineral */
+      --tm-emerald: #1F7A4C;
+      --tm-emerald-hover: #19663F;
+      --tm-emerald-soft: rgba(31, 122, 76, 0.09);
+      --tm-moss: #486452;
+      --tm-graphite: #161E1A;
+
+      /* Tipografia de Alto Contraste (Preto Suave & Cinza Mineral) */
+      --tm-text: #151C18;
+      --tm-text-sec: #525E57;
+      --tm-text-muted: #78847D;
+
+      /* Sombras Arquitetônicas Difusas */
+      --tm-shadow-sm: 0 2px 8px rgba(20, 28, 23, 0.035);
+      --tm-shadow-md: 0 14px 36px rgba(20, 28, 23, 0.055);
+      --tm-shadow-glass: 0 18px 42px rgba(18, 28, 22, 0.075);
+
+      --tm-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --tm-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --tm-mono: 'Geist Mono', ui-monospace, monospace;
+      --tm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --tm-sidebar-w: 244px;
+      --tm-topbar-h: 60px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      color-scheme: light;
+      background: var(--tm-canvas);
+      color: var(--tm-text);
+      font-family: var(--tm-sans);
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 520px at 80% 8%, rgba(45, 134, 89, 0.06), transparent 68%),
+        radial-gradient(700px 480px at 12% 35%, rgba(72, 100, 82, 0.05), transparent 70%),
+        var(--tm-canvas);
+      color: var(--tm-text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Textura sutil de papel mineral / cerâmica fosca */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.018;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    :where(a, button, input, select):focus-visible {
+      outline: 2px solid var(--tm-emerald);
+      outline-offset: 2px;
+    }
+
+    /* SHELL PRINCIPAL */
+    .shell {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: var(--tm-sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 220ms var(--tm-ease);
+    }
+
+    .shell.is-collapsed {
+      grid-template-columns: 72px minmax(0, 1fr);
+    }
+
+    /* SIDEBAR CLARA MINIMALISTA */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      border-right: 1px solid var(--tm-hairline);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+      z-index: 40;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--tm-graphite);
+      color: #F4F6F3;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(22, 30, 26, 0.14);
+    }
+
+    .brand-title {
+      font-family: var(--tm-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--tm-text);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-family: var(--tm-mono);
+      font-size: 0.65rem;
+      color: var(--tm-text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--tm-text-sec);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 160ms var(--tm-ease), color 160ms var(--tm-ease);
+    }
+    .icon-btn:hover { background: var(--tm-surface-2); color: var(--tm-text); }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-heading {
+      font-family: var(--tm-mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--tm-text-muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--tm-text-sec);
+      font-family: var(--tm-sans);
+      font-size: 0.84rem;
+      font-weight: 450;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 160ms var(--tm-ease), color 160ms var(--tm-ease);
+    }
+
+    .nav-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-btn svg { color: var(--tm-text-muted); flex-shrink: 0; transition: color 160ms var(--tm-ease); }
+    .nav-btn:hover { background: rgba(22, 30, 26, 0.045); color: var(--tm-text); }
+    .nav-btn:hover svg { color: var(--tm-text-sec); }
+
+    .nav-btn.is-active {
+      background: var(--tm-emerald-soft);
+      color: var(--tm-emerald);
+      font-weight: 600;
+      box-shadow: inset 2.5px 0 0 var(--tm-emerald);
+    }
+    .nav-btn.is-active svg { color: var(--tm-emerald); }
+
+    .nav-count {
+      font-family: var(--tm-mono);
+      font-size: 0.68rem;
+      color: var(--tm-text-muted);
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--tm-hairline);
+    }
+
+    .cost-pill {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--tm-surface);
+      border: 1px solid var(--tm-hairline);
+      box-shadow: var(--tm-shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+    }
+    .cost-pill strong { font-family: var(--tm-mono); color: var(--tm-emerald); font-weight: 600; }
+
+    .shell.is-collapsed .brand-copy,
+    .shell.is-collapsed .nav-heading,
+    .shell.is-collapsed .nav-label-txt,
+    .shell.is-collapsed .nav-count,
+    .shell.is-collapsed .cost-pill { display: none; }
+    .shell.is-collapsed .brand-row { flex-direction: column; gap: 10px; }
+    .shell.is-collapsed .nav-btn { justify-content: center; padding: 0; }
+
+    /* WORKSPACE */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* TOPBAR CLARA TRANSLÚCIDA */
+    .topbar {
+      position: sticky;
+      top: 0;
+      height: var(--tm-topbar-h);
+      padding: 0 36px;
+      background: rgba(243, 244, 240, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--tm-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 520px;
+      min-width: 0;
+    }
+
+    .cmd-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      height: 38px;
+      padding: 0 8px 0 13px;
+      border-radius: 11px;
+      background: var(--tm-surface);
+      border: 1px solid var(--tm-hairline-strong);
+      color: var(--tm-text-muted);
+      box-shadow: var(--tm-shadow-sm);
+      transition: border-color 160ms var(--tm-ease);
+    }
+    .cmd-bar:focus-within {
+      border-color: var(--tm-emerald);
+    }
+    .cmd-bar input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--tm-text);
+      font-family: var(--tm-sans);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .cmd-bar input::placeholder { color: var(--tm-text-muted); }
+
+    .kbd-chip {
+      font-family: var(--tm-mono);
+      font-size: 0.68rem;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--tm-canvas);
+      border: 1px solid var(--tm-hairline);
+      color: var(--tm-text-sec);
+      cursor: pointer;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .cluster-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--tm-surface);
+      border: 1px solid var(--tm-hairline-emerald);
+      font-family: var(--tm-mono);
+      font-size: 0.72rem;
+      color: var(--tm-emerald);
+      box-shadow: var(--tm-shadow-sm);
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--tm-emerald);
+      box-shadow: 0 0 0 3px rgba(31, 122, 76, 0.16);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--tm-hairline-strong);
+      background: var(--tm-surface);
+      color: var(--tm-text);
+      font-family: var(--tm-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: var(--tm-shadow-sm);
+      transition: transform 160ms var(--tm-ease), background 160ms var(--tm-ease), border-color 160ms var(--tm-ease);
+    }
+    .btn:hover { background: var(--tm-surface-2); transform: translateY(-1px); }
+
+    .btn-emerald {
+      background: var(--tm-emerald);
+      border-color: var(--tm-emerald);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .btn-emerald:hover { background: var(--tm-emerald-hover); color: #FFFFFF; }
+
+    .btn-graphite {
+      background: var(--tm-graphite);
+      border-color: var(--tm-graphite);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .btn-graphite:hover { background: #232E28; color: #FFFFFF; }
+
+    /* CONTAINER DE CONTEÚDO */
+    .content {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 36px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    /* ==========================================================================
+       SEÇÃO 1: HERO CLARO ASSIMÉTRICO + ESCULTURA 3D ALABASTRO & ESMERALDA
+       ========================================================================== */
+    .hero-stage {
+      position: relative;
+      min-height: 454px;
+      border-radius: 26px;
+      background: #ECEEE8;
+      border: 1px solid var(--tm-hairline-strong);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      box-shadow: var(--tm-shadow-md);
+    }
+
+    .hero-sculpture-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hero-sculpture-layer img {
+      width: 72%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center right;
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 18%, #000 42%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 18%, #000 42%);
+      transition: transform 700ms var(--tm-ease);
+    }
+
+    .hero-stage:hover .hero-sculpture-layer img {
+      transform: scale(1.024);
+    }
+
+    .hero-ambient-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        linear-gradient(90deg, #ECEEE8 0%, rgba(236, 238, 232, 0.94) 40%, rgba(236, 238, 232, 0.08) 72%, rgba(236, 238, 232, 0.0) 100%);
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 3;
+      padding: 42px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--tm-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--tm-emerald);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--tm-emerald);
+    }
+
+    .hero-headline {
+      font-family: var(--tm-display);
+      font-size: clamp(2rem, 3.1vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--tm-text);
+      max-width: 16ch;
+      margin-top: 12px;
+    }
+
+    .hero-lead {
+      margin-top: 14px;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--tm-text-sec);
+      max-width: 46ch;
+    }
+
+    /* Painel flutuante em Glassmorphism Acetinado Claro sobre a escultura */
+    .hero-right {
+      position: relative;
+      z-index: 3;
+      padding: 34px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+    }
+
+    .floating-telemetry-glass {
+      width: min(396px, 100%);
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: var(--tm-glass);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--tm-glass-border);
+      box-shadow: var(--tm-shadow-glass);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ft-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--tm-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--tm-text-sec);
+    }
+
+    .ft-nodes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .ft-node {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(22, 30, 26, 0.06);
+    }
+    .ft-node-lbl { font-size: 0.69rem; color: var(--tm-text-muted); }
+    .ft-node-val {
+      font-family: var(--tm-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--tm-text);
+      margin-top: 3px;
+    }
+    .ft-node-sub { font-family: var(--tm-mono); font-size: 0.65rem; color: var(--tm-emerald); font-weight: 500; margin-top: 2px; }
+
+    /* ==========================================================================
+       SEÇÃO 2: TELEMETRIA CLARA INTEGRADA + ESCULTURA DE EQUILÍBRIO 3D
+       ========================================================================== */
+    .telemetry-bento {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .chart-surface {
+      background: var(--tm-surface);
+      border: 1px solid var(--tm-hairline);
+      border-radius: 22px;
+      padding: 26px 28px 22px;
+      box-shadow: var(--tm-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .surface-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .surface-title {
+      font-family: var(--tm-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--tm-text);
+    }
+    .surface-sub {
+      font-size: 0.82rem;
+      color: var(--tm-text-sec);
+      margin-top: 3px;
+    }
+
+    .legend-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--tm-mono);
+      font-size: 0.72rem;
+      color: var(--tm-text-sec);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .organic-chart-wrap {
+      width: 100%;
+      height: 158px;
+      position: relative;
+    }
+    .organic-chart-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .chart-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--tm-hairline);
+    }
+    .cm-item-lbl { font-size: 0.73rem; color: var(--tm-text-muted); }
+    .cm-item-val { font-family: var(--tm-mono); font-size: 1.05rem; font-weight: 600; color: var(--tm-text); margin-top: 2px; }
+
+    /* Card Escultural Claro (Mineral Pebbles Studio Render) */
+    .equilibrium-card {
+      position: relative;
+      border-radius: 22px;
+      background: #ECEEE9;
+      border: 1px solid var(--tm-hairline-strong);
+      overflow: hidden;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 296px;
+      box-shadow: var(--tm-shadow-sm);
+    }
+
+    .equilibrium-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      transition: transform 600ms var(--tm-ease);
+    }
+    .equilibrium-card:hover img { transform: scale(1.03); }
+
+    .equilibrium-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(240, 242, 237, 0.12) 0%, rgba(240, 242, 237, 0.35) 54%, rgba(243, 244, 240, 0.94) 88%, #F3F4F0 100%);
+    }
+
+    .eq-top, .eq-bottom { position: relative; z-index: 2; }
+    .eq-tag {
+      display: inline-flex;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--tm-hairline-emerald);
+      font-family: var(--tm-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--tm-emerald);
+    }
+
+    .eq-bottom h3 {
+      font-family: var(--tm-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--tm-text);
+    }
+    .eq-bottom p {
+      font-size: 0.82rem;
+      color: var(--tm-text-sec);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       SEÇÃO 3: SUPERFÍCIES FIXADAS (ASSIMÉTRICAS)
+       ========================================================================== */
+    .section-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-bar h2 {
+      font-family: var(--tm-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .section-bar p {
+      font-size: 0.84rem;
+      color: var(--tm-text-sec);
+      margin-top: 3px;
+    }
+
+    .spotlight-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .spot-card {
+      position: relative;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--tm-surface);
+      border: 1px solid var(--tm-hairline);
+      box-shadow: var(--tm-shadow-sm);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 180ms var(--tm-ease), box-shadow 180ms var(--tm-ease), border-color 180ms var(--tm-ease);
+    }
+    .spot-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--tm-shadow-md);
+      border-color: var(--tm-hairline-emerald);
+    }
+    .spot-card.is-featured {
+      grid-row: span 2;
+      background:
+        radial-gradient(360px 240px at 92% 8%, rgba(31, 122, 76, 0.08), transparent 72%),
+        linear-gradient(165deg, #FFFFFF 0%, #F4F6F1 100%);
+      border-color: var(--tm-hairline-emerald);
+      padding: 26px;
+    }
+
+    .spot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .svc-glyph {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--tm-emerald-soft);
+      border: 1px solid rgba(31, 122, 76, 0.16);
+      color: var(--tm-emerald);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .host-pill {
+      font-family: var(--tm-mono);
+      font-size: 0.67rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--tm-canvas);
+      border: 1px solid var(--tm-hairline);
+      color: var(--tm-text-sec);
+      white-space: nowrap;
+    }
+
+    .spot-title {
+      font-family: var(--tm-display);
+      font-size: 1.02rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--tm-text);
+    }
+    .spot-card.is-featured .spot-title { font-size: 1.32rem; }
+
+    .spot-desc {
+      font-size: 0.83rem;
+      color: var(--tm-text-sec);
+      line-height: 1.52;
+      margin-top: 5px;
+    }
+
+    .spot-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--tm-hairline);
+      font-family: var(--tm-mono);
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--tm-emerald);
+    }
+
+    /* ==========================================================================
+       SEÇÃO 4: CATÁLOGO EDITORIAL DE SERVIÇOS
+       ========================================================================== */
+    .filter-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--tm-surface);
+      border: 1px solid var(--tm-hairline);
+      box-shadow: var(--tm-shadow-sm);
+    }
+
+    .pill-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .filter-pill {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--tm-text-sec);
+      font-size: 0.79rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 150ms var(--tm-ease);
+    }
+    .filter-pill:hover { color: var(--tm-text); background: var(--tm-canvas); }
+    .filter-pill.is-active {
+      background: var(--tm-graphite);
+      color: #FFFFFF;
+    }
+
+    .directory-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .cat-section {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--tm-hairline-strong);
+      align-items: start;
+    }
+
+    .cat-meta h3 {
+      font-family: var(--tm-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .cat-meta p {
+      font-size: 0.8rem;
+      color: var(--tm-text-sec);
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+    .cat-badge {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: var(--tm-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--tm-emerald);
+    }
+
+    .svc-stream {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .svc-row-item {
+      padding: 15px 17px;
+      border-radius: 15px;
+      background: var(--tm-surface);
+      border: 1px solid var(--tm-hairline);
+      box-shadow: var(--tm-shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 160ms var(--tm-ease), box-shadow 160ms var(--tm-ease), border-color 160ms var(--tm-ease);
+    }
+    .svc-row-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--tm-shadow-md);
+      border-color: var(--tm-hairline-emerald);
+    }
+
+    .svc-row-main { display: flex; gap: 12px; min-width: 0; flex: 1; }
+    .svc-row-copy { min-width: 0; flex: 1; }
+    .svc-row-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--tm-text);
+    }
+    .svc-row-role {
+      font-family: var(--tm-mono);
+      font-size: 0.7rem;
+      color: var(--tm-emerald);
+      margin-top: 2px;
+    }
+    .svc-row-desc {
+      font-size: 0.79rem;
+      color: var(--tm-text-sec);
+      margin-top: 5px;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .fav-star {
+      border: none;
+      background: transparent;
+      color: var(--tm-text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+    .fav-star:hover { color: var(--tm-text); background: var(--tm-canvas); }
+    .fav-star.is-fav { color: var(--tm-emerald); }
+
+    /* COMMAND PALETTE (CTRL+K) */
+    .cmdk-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 28, 24, 0.35);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: start center;
+      padding: 11vh 16px 24px;
+      z-index: 120;
+    }
+    .cmdk-backdrop.is-open { display: grid; }
+    .cmdk-dialog {
+      width: min(600px, 100%);
+      border-radius: 20px;
+      background: var(--tm-surface);
+      border: 1px solid var(--tm-hairline-strong);
+      box-shadow: 0 28px 70px rgba(20, 28, 23, 0.18);
+      overflow: hidden;
+    }
+    .cmdk-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--tm-hairline);
+      color: var(--tm-emerald);
+    }
+    .cmdk-head input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--tm-text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .cmdk-results { max-height: 360px; overflow-y: auto; padding: 8px; }
+    .cmdk-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      color: var(--tm-text);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .cmdk-item:hover { background: var(--tm-canvas); }
+
+    .mobile-toggle { display: none; }
+    .sb-backdrop { display: none; position: fixed; inset: 0; background: rgba(21, 28, 24, 0.35); z-index: 55; }
+
+    @media (max-width: 1100px) {
+      .hero-stage { grid-template-columns: 1fr; }
+      .hero-sculpture-layer img { width: 100%; opacity: 0.35; mask-image: none; -webkit-mask-image: none; }
+      .hero-right { align-items: stretch; padding-top: 0; }
+      .floating-telemetry-glass { width: 100%; }
+      .telemetry-bento, .spotlight-layout, .cat-section { grid-template-columns: 1fr; }
+      .svc-stream { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .shell, .shell.is-collapsed { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: 0; top: 0; bottom: 0;
+        width: 264px;
+        background: var(--tm-surface);
+        transform: translateX(-104%);
+        transition: transform 220ms var(--tm-ease);
+        z-index: 65;
+      }
+      .sidebar.is-open { transform: translateX(0); }
+      .sb-backdrop.is-open { display: block; }
+      .mobile-toggle { display: inline-grid; flex-shrink: 0; }
+      .topbar { padding: 0 12px; gap: 8px; }
+      .topbar-right .btn span, .kbd-chip { display: none; }
+      .topbar-right .btn { padding: 0 10px; }
+      .content { padding: 18px 16px 56px; }
+      .hero-left, .hero-right { padding: 24px 20px; }
+      .ft-nodes { grid-template-columns: 1fr; }
+      .cluster-pulse { display: none; }
+      .chart-metrics-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <div class="sb-backdrop" id="sbBackdrop"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegação da Central de Comando">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </span>
+          <div class="brand-copy">
+            <div class="brand-title">Snake OS</div>
+            <div class="brand-sub">Alabaster Mineral</div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="collapseBtn" aria-label="Alternar barra lateral">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">Superfícies</div>
+        <button type="button" class="nav-btn is-active" data-cat="Todas">
+          <span class="nav-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+            <span class="nav-label-txt">Visão Geral</span>
+          </span>
+          <span class="nav-count" id="cntAll">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-cat="__fav__">
+          <span class="nav-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="nav-label-txt">Fixados</span>
+          </span>
+          <span class="nav-count" id="cntFav">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-cat="Centrais de Comando">
+          <span class="nav-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/></svg>
+            <span class="nav-label-txt">Centrais-Mestre</span>
+          </span>
+          <span class="nav-count" id="cntCentrais">0</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">Domínios</div>
+        <button type="button" class="nav-btn" data-cat="IA & Agentes">
+          <span class="nav-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+            <span class="nav-label-txt">IA &amp; Agentes</span>
+          </span>
+          <span class="nav-count" id="cntIa">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-cat="Casa Inteligente & IoT">
+          <span class="nav-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="nav-label-txt">Casa &amp; IoT</span>
+          </span>
+          <span class="nav-count" id="cntIot">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-cat="Servidores, Rede & Automação">
+          <span class="nav-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+            <span class="nav-label-txt">Infra &amp; Docker</span>
+          </span>
+          <span class="nav-count" id="cntInfra">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-cat="Nuvem, Arquivos & Finanças">
+          <span class="nav-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <span class="nav-label-txt">Nuvem &amp; Finanças</span>
+          </span>
+          <span class="nav-count" id="cntCloud">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-cat="Sites & Projetos Web">
+          <span class="nav-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
+            <span class="nav-label-txt">Sites &amp; Projetos</span>
+          </span>
+          <span class="nav-count" id="cntWeb">0</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">Módulos Diretos</div>
+        <a class="nav-btn" href="./cli_hub.html">
+          <span class="nav-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            <span class="nav-label-txt">CLI-Anything</span>
+          </span>
+        </a>
+        <a class="nav-btn" href="./workstation.html">
+          <span class="nav-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            <span class="nav-label-txt">Snake Workstation</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="cost-pill">
+          <span style="color:var(--tm-text-sec)">Infra Always Free</span>
+          <strong>R$ 0,00</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-toggle" id="mobileMenuBtn" aria-label="Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <div class="cmd-bar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="Filtrar painéis, servidores, agentes IA ou dispositivos IoT..." autocomplete="off" />
+            <button type="button" class="kbd-chip" id="openCmdkBtn">Ctrl K</button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="cluster-pulse">
+            <span class="pulse-dot"></span>
+            <span id="liveClusterStatus">Oracle · Debian · Edge Online</span>
+          </div>
+          <a href="https://whatsapp.157-151-15-149.sslip.io" target="_blank" rel="noopener" class="btn btn-emerald">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>WhatsApp Hub</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- SEÇÃO 1: HERO CLARO ESCULTURAL 3D + TELEMETRIA EM VIDRO ACETINADO -->
+        <section class="hero-stage" data-enter>
+          <div class="hero-sculpture-layer" aria-hidden="true">
+            <img src="./assets-3d/light-monolith-rings.jpg" alt="" />
+          </div>
+          <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+          <div class="hero-left">
+            <div>
+              <span class="eyebrow">Orquestração Pessoal Unificada</span>
+              <h1 class="hero-headline">Todo o seu ecossistema em um único plano de controle.</h1>
+              <p class="hero-lead">
+                Servidores em nuvem Oracle 24/7, cluster doméstico Debian via Tailscale, borda global Cloudflare, automação residencial e agentes multi-IA integrados com clareza cirúrgica.
+              </p>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <a href="https://projeto-snake-cloudflare.pages.dev/oracle" target="_blank" rel="noopener" class="btn btn-graphite">Abrir Painel Oracle</a>
+              <a href="http://100.112.218.88/hub" target="_blank" rel="noopener" class="btn">Abrir SiYuan Hub</a>
+              <button type="button" class="btn" id="heroCmdBtn">Comandos Rápidos (Ctrl+K)</button>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="floating-telemetry-glass">
+              <div class="ft-header">
+                <span>NÚCLEO DE INFRAESTRUTURA</span>
+                <span style="color:var(--tm-emerald)">● 100% OPERACIONAL</span>
+              </div>
+              <div class="ft-nodes">
+                <div class="ft-node">
+                  <div class="ft-node-lbl">VPS Oracle</div>
+                  <div class="ft-node-val">23 procs</div>
+                  <div class="ft-node-sub" id="probeOracle">HTTPS 24/7</div>
+                </div>
+                <div class="ft-node">
+                  <div class="ft-node-lbl">Debian Casa</div>
+                  <div class="ft-node-val">19 docker</div>
+                  <div class="ft-node-sub" id="probeDebian">Tailscale</div>
+                </div>
+                <div class="ft-node">
+                  <div class="ft-node-lbl">Catálogo</div>
+                  <div class="ft-node-val" id="heroTotalServices">--</div>
+                  <div class="ft-node-sub">rotas vivas</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 2: GRÁFICO DE DENSIDADE INTEGRADO + ESCULTURA DE EQUILÍBRIO 3D -->
+        <section class="telemetry-bento" aria-label="Pulso do Ecossistema">
+          <div class="chart-surface">
+            <div class="surface-head">
+              <div>
+                <h2 class="surface-title">Pulso de Distribuição &amp; Disponibilidade</h2>
+                <p class="surface-sub">Equilíbrio de serviços ativos por camada de execução e malha de rede</p>
+              </div>
+              <div class="legend-inline">
+                <span><i class="legend-dot" style="background:#1F7A4C"></i>Nuvem &amp; Edge</span>
+                <span><i class="legend-dot" style="background:#7A9485"></i>Servidor &amp; Local</span>
+              </div>
+            </div>
+
+            <div class="organic-chart-wrap">
+              <svg viewBox="0 0 680 155" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="emeraldAreaLight" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1F7A4C" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#1F7A4C" stop-opacity="0.0" />
+                  </linearGradient>
+                  <linearGradient id="mossAreaLight" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6B8777" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#6B8777" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="38" x2="680" y2="38" stroke="rgba(22,30,26,0.06)" stroke-dasharray="3 5" />
+                <line x1="0" y1="82" x2="680" y2="82" stroke="rgba(22,30,26,0.06)" stroke-dasharray="3 5" />
+                <line x1="0" y1="126" x2="680" y2="126" stroke="rgba(22,30,26,0.07)" />
+
+                <path d="M0,118 C85,112 135,76 220,82 C305,88 355,52 445,58 C530,64 595,32 680,38 L680,150 L0,150 Z" fill="url(#mossAreaLight)" />
+                <path d="M0,118 C85,112 135,76 220,82 C305,88 355,52 445,58 C530,64 595,32 680,38" fill="none" stroke="#7A9485" stroke-width="1.7" />
+
+                <path d="M0,98 C75,88 145,42 235,48 C325,54 385,22 475,28 C555,34 610,14 680,18 L680,150 L0,150 Z" fill="url(#emeraldAreaLight)" />
+                <path d="M0,98 C75,88 145,42 235,48 C325,54 385,22 475,28 C555,34 610,14 680,18" fill="none" stroke="#1F7A4C" stroke-width="2.3" />
+
+                <circle cx="235" cy="48" r="4" fill="#FFFFFF" stroke="#1F7A4C" stroke-width="2.2" />
+                <circle cx="475" cy="28" r="4" fill="#FFFFFF" stroke="#1F7A4C" stroke-width="2.2" />
+                <circle cx="680" cy="18" r="4.5" fill="#1F7A4C" />
+              </svg>
+            </div>
+
+            <div class="chart-metrics-strip">
+              <div>
+                <div class="cm-item-lbl">VPS Oracle Cloud</div>
+                <div class="cm-item-val" id="metricOracle">--</div>
+              </div>
+              <div>
+                <div class="cm-item-lbl">Servidor Debian</div>
+                <div class="cm-item-val" id="metricDebian">--</div>
+              </div>
+              <div>
+                <div class="cm-item-lbl">Cloudflare &amp; Web</div>
+                <div class="cm-item-val" id="metricEdge">--</div>
+              </div>
+              <div>
+                <div class="cm-item-lbl">Notebook &amp; Mobile</div>
+                <div class="cm-item-val" id="metricLocal">--</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="equilibrium-card">
+            <img src="./assets-3d/light-mineral-pebbles.jpg" alt="" />
+            <div class="equilibrium-overlay"></div>
+            <div class="eq-top">
+              <span class="eq-tag">Arquitetura Tri-Camada</span>
+            </div>
+            <div class="eq-bottom">
+              <h3>Nuvem, Casa &amp; Borda em Equilíbrio</h3>
+              <p>Roteamento redundante entre OmniRoute IA, túneis HTTPS sslip.io, Cloudflare D1/KV e rede privada Tailscale sem mensalidades.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 3: VITRINE ASSIMÉTRICA DOS PAINÉIS FIXADOS -->
+        <section id="spotlightSection">
+          <div class="section-bar" style="margin-bottom:16px;">
+            <div>
+              <h2>Superfícies Principais Fixadas</h2>
+              <p>Acesso imediato às centrais mais utilizadas do ecossistema</p>
+            </div>
+          </div>
+          <div class="spotlight-layout" id="spotlightGrid"></div>
+        </section>
+
+        <!-- SEÇÃO 4: DIRETÓRIO COMPLETO DE SERVIÇOS -->
+        <section>
+          <div class="section-bar" style="margin-bottom:16px;">
+            <div>
+              <h2 id="dirHeading">Catálogo Operacional Completo</h2>
+              <p id="dirSub">Organizado por domínio funcional com identificação clara de onde cada serviço roda</p>
+            </div>
+          </div>
+
+          <div class="filter-ribbon" style="margin-bottom:22px;">
+            <div class="pill-row" id="hostPills"></div>
+            <span style="font-family:var(--tm-mono);font-size:0.74rem;color:var(--tm-text-muted)" id="visibleCounter">0 serviços</span>
+          </div>
+
+          <div class="directory-groups" id="directoryContainer"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL -->
+  <div class="cmdk-backdrop" id="cmdkModal" role="dialog" aria-modal="true" aria-label="Busca rápida de serviços">
+    <div class="cmdk-dialog">
+      <div class="cmdk-head">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmdkInput" placeholder="Ir direto para qualquer painel, servidor ou agente IA..." autocomplete="off" />
+        <span class="kbd-chip">Esc</span>
+      </div>
+      <div class="cmdk-results" id="cmdkResults"></div>
+    </div>
+  </div>
+
+  <script>
+    const FAV_KEY = "lo_central_favorites_v1";
+    const DEFAULT_FAVS = ["painel-oracle", "whatsapp-intelligence-hub", "debian-siyuan-hub", "omniroute", "antigravity-chat"];
+
+    const ICONS = {
+      server: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>',
+      brain: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>',
+      home: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+      cloud: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+      terminal: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>',
+      smartphone: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>',
+      globe: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>'
+    };
+
+    const CAT_INFO = {
+      "Centrais de Comando": "Painéis-mestre que orquestram a VPS Oracle, o Servidor Debian, o Hub SiYuan, a borda Cloudflare e o aplicativo Workstation.",
+      "IA & Agentes": "Roteador multi-modelo OmniRoute, WhatsApp Intelligence Hub, Antigravity Chat, Prompt Studio e automações autônomas.",
+      "Casa Inteligente & IoT": "Home Assistant, pontes RF 433MHz, firmwares ESPHome, bancada ESP32 e integração residencial.",
+      "Servidores, Rede & Automação": "Containers Docker/Podman, Portainer, Uptime Kuma, n8n, logs em tempo real, DNS AdGuard e cofre de senhas.",
+      "Nuvem, Arquivos & Finanças": "Telegram Cloud ilimitada, SiYuan Notes, FileBrowser 500GB, sincronização multi-dispositivo e gestão financeira.",
+      "Sites & Projetos Web": "Aplicações web publicadas, plataformas autorais, radares open-source e portfólios."
+    };
+
+    let allLinks = [];
+    let favIds = JSON.parse(localStorage.getItem(FAV_KEY) || "null") || DEFAULT_FAVS;
+    let activeCat = "Todas";
+    let activeHost = "Todos";
+    let query = "";
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function glyph(name) {
+      return ICONS[name] || ICONS.globe;
+    }
+
+    async function loadLinks() {
+      const res = await fetch("./links.json");
+      const data = await res.json();
+      allLinks = data.links || [];
+      updateCounts();
+      renderHostPills();
+      renderSpotlight();
+      renderDirectory();
+    }
+
+    function updateCounts() {
+      document.getElementById("cntAll").textContent = allLinks.length;
+      document.getElementById("cntFav").textContent = allLinks.filter((l) => favIds.includes(l.id)).length;
+      document.getElementById("heroTotalServices").textContent = allLinks.length;
+
+      const byCat = (c) => allLinks.filter((l) => l.category === c).length;
+      document.getElementById("cntCentrais").textContent = byCat("Centrais de Comando");
+      document.getElementById("cntIa").textContent = byCat("IA & Agentes");
+      document.getElementById("cntIot").textContent = byCat("Casa Inteligente & IoT");
+      document.getElementById("cntInfra").textContent = byCat("Servidores, Rede & Automação");
+      document.getElementById("cntCloud").textContent = byCat("Nuvem, Arquivos & Finanças");
+      document.getElementById("cntWeb").textContent = byCat("Sites & Projetos Web");
+
+      const byHost = (h) => allLinks.filter((l) => (l.host || "").includes(h)).length;
+      document.getElementById("metricOracle").textContent = `${byHost("Oracle")} painéis`;
+      document.getElementById("metricDebian").textContent = `${byHost("Debian")} painéis`;
+      document.getElementById("metricEdge").textContent = `${byHost("Cloudflare") + byHost("GitHub")} rotas`;
+      document.getElementById("metricLocal").textContent = `${byHost("Notebook")} apps`;
+    }
+
+    function renderSpotlight() {
+      const box = document.getElementById("spotlightGrid");
+      const section = document.getElementById("spotlightSection");
+      if (activeCat !== "Todas" || activeHost !== "Todos" || query) {
+        section.style.display = "none";
+        return;
+      }
+      section.style.display = "block";
+      const picks = favIds.map((id) => allLinks.find((l) => l.id === id)).filter(Boolean).slice(0, 5);
+      box.innerHTML = picks.map((item, idx) => `
+        <a class="spot-card ${idx === 0 ? 'is-featured' : ''}" href="${esc(item.url)}" target="_blank" rel="noopener">
+          <div>
+            <div class="spot-top">
+              <span class="svc-glyph">${glyph(item.icon)}</span>
+              <span class="host-pill">${esc(item.host)}</span>
+            </div>
+            <div style="margin-top:16px;">
+              <div class="spot-title">${esc(item.name)}</div>
+              <div class="spot-desc">${esc(item.description)}</div>
+            </div>
+          </div>
+          <div class="spot-foot">
+            <span>${esc(item.pretty_url || item.role)}</span>
+            <span>Abrir →</span>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    function renderHostPills() {
+      const hosts = ["Todos", "VPS Oracle", "Servidor Debian", "Cloudflare Edge", "Notebook Local", "GitHub Web"];
+      const wrap = document.getElementById("hostPills");
+      wrap.innerHTML = hosts.map((h) => `
+        <button type="button" class="filter-pill ${activeHost === h ? 'is-active' : ''}" data-host="${esc(h)}">${esc(h)}</button>
+      `).join("");
+      wrap.querySelectorAll("[data-host]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeHost = btn.dataset.host;
+          renderHostPills();
+          renderSpotlight();
+          renderDirectory();
+        });
+      });
+    }
+
+    function renderDirectory() {
+      const q = query.trim().toLowerCase();
+      const filtered = allLinks.filter((item) => {
+        if (activeCat === "__fav__" && !favIds.includes(item.id)) return false;
+        if (activeCat !== "Todas" && activeCat !== "__fav__" && item.category !== activeCat) return false;
+        if (activeHost !== "Todos" && item.host !== activeHost) return false;
+        if (q) {
+          const hay = `${item.name} ${item.role} ${item.description} ${item.host} ${item.category} ${item.pretty_url}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("visibleCounter").textContent = `${filtered.length} ${filtered.length === 1 ? 'serviço' : 'serviços'}`;
+
+      const groups = {};
+      for (const item of filtered) {
+        const c = item.category || "Outros";
+        if (!groups[c]) groups[c] = [];
+        groups[c].push(item);
+      }
+
+      const container = document.getElementById("directoryContainer");
+      const cats = Object.keys(groups);
+      if (!cats.length) {
+        container.innerHTML = `<div style="padding:42px;text-align:center;border-radius:18px;background:var(--tm-surface);border:1px solid var(--tm-hairline);color:var(--tm-text-sec);">Nenhum serviço encontrado para o filtro selecionado.</div>`;
+        return;
+      }
+
+      container.innerHTML = cats.map((cat) => `
+        <div class="cat-section">
+          <div class="cat-meta">
+            <h3>${esc(cat)}</h3>
+            <p>${esc(CAT_INFO[cat] || "Serviços integrados ao ecossistema.")}</p>
+            <span class="cat-badge">${groups[cat].length} ${groups[cat].length === 1 ? 'item ativo' : 'itens ativos'}</span>
+          </div>
+          <div class="svc-stream">
+            ${groups[cat].map((item) => {
+              const isFav = favIds.includes(item.id);
+              return `
+                <a class="svc-row-item" href="${esc(item.url)}" target="_blank" rel="noopener">
+                  <div class="svc-row-main">
+                    <span class="svc-glyph">${glyph(item.icon)}</span>
+                    <div class="svc-row-copy">
+                      <div class="svc-row-title">${esc(item.name)}</div>
+                      <div class="svc-row-role">${esc(item.host)} · ${esc(item.role)}</div>
+                      <div class="svc-row-desc">${esc(item.description)}</div>
+                    </div>
+                  </div>
+                  <button type="button" class="fav-star ${isFav ? 'is-fav' : ''}" data-fav="${esc(item.id)}" aria-label="Fixar serviço" title="Fixar nos destaques">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </button>
+                </a>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-fav]").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const id = btn.dataset.fav;
+          if (favIds.includes(id)) favIds = favIds.filter((x) => x !== id);
+          else favIds.unshift(id);
+          localStorage.setItem(FAV_KEY, JSON.stringify(favIds));
+          updateCounts();
+          renderSpotlight();
+          renderDirectory();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-cat]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeCat = btn.dataset.cat;
+        document.getElementById("sidebar").classList.remove("is-open");
+        document.getElementById("sbBackdrop").classList.remove("is-open");
+        renderSpotlight();
+        renderDirectory();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      query = e.target.value;
+      renderSpotlight();
+      renderDirectory();
+    });
+
+    document.getElementById("collapseBtn").addEventListener("click", () => {
+      document.getElementById("shell").classList.toggle("is-collapsed");
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("is-open");
+      document.getElementById("sbBackdrop").classList.toggle("is-open");
+    });
+    document.getElementById("sbBackdrop").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.remove("is-open");
+      document.getElementById("sbBackdrop").classList.remove("is-open");
+    });
+
+    const cmdkModal = document.getElementById("cmdkModal");
+    const cmdkInput = document.getElementById("cmdkInput");
+    const cmdkResults = document.getElementById("cmdkResults");
+
+    function openCmdk() {
+      cmdkModal.classList.add("is-open");
+      cmdkInput.value = "";
+      renderCmdk("");
+      setTimeout(() => cmdkInput.focus(), 20);
+    }
+    function closeCmdk() { cmdkModal.classList.remove("is-open"); }
+
+    function renderCmdk(q) {
+      const term = q.trim().toLowerCase();
+      const list = allLinks.filter((l) => !term || `${l.name} ${l.role} ${l.host}`.toLowerCase().includes(term)).slice(0, 12);
+      cmdkResults.innerHTML = list.map((l) => `
+        <a class="cmdk-item" href="${esc(l.url)}" target="_blank" rel="noopener">
+          <span><strong>${esc(l.name)}</strong> <span style="color:var(--tm-text-muted);margin-left:6px;">${esc(l.role)}</span></span>
+          <span class="host-pill">${esc(l.host)}</span>
+        </a>
+      `).join("");
+    }
+
+    document.getElementById("openCmdkBtn").addEventListener("click", openCmdk);
+    document.getElementById("heroCmdBtn").addEventListener("click", openCmdk);
+    cmdkInput.addEventListener("input", (e) => renderCmdk(e.target.value));
+    cmdkModal.addEventListener("click", (e) => { if (e.target === cmdkModal) closeCmdk(); });
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        cmdkModal.classList.contains("is-open") ? closeCmdk() : openCmdk();
+      } else if (e.key === "Escape") {
+        closeCmdk();
+      }
+    });
+
+    loadLinks();
+  </script>
+</body>
+</html>

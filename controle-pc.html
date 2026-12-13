@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0C0B" />
+  <title>Snake Bridge · Controle Remoto do PC · Projeto Snake OS</title>
+  <link rel="stylesheet" href="./design-system/light-organic.css?v=2" />
+  <style>
+    body { background: var(--lo-bg); color: var(--lo-text); margin: 0; }
+    .page-wrap { max-width: 900px; margin: 0 auto; padding: 28px 18px 56px; display: flex; flex-direction: column; gap: 18px; }
+    .hero-card { background: var(--lo-surface); border: 1px solid var(--lo-border); border-radius: var(--lo-radius-lg); padding: 24px; box-shadow: var(--lo-shadow-sm); display: flex; flex-direction: column; gap: 10px; }
+    .hero-card h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+    .hero-card p { color: var(--lo-text-secondary); line-height: 1.55; margin: 0; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .info-card h2 { font-size: 1rem; font-weight: 600; margin: 0 0 8px; }
+    .info-card p, .info-card li { font-size: 0.88rem; color: var(--lo-text-secondary); line-height: 1.55; }
+    .info-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    pre { font-family: var(--lo-font-mono); font-size: 0.82rem; background: var(--lo-surface-2); border: 1px solid var(--lo-border); border-radius: var(--lo-radius-sm); padding: 14px; overflow-x: auto; margin: 10px 0 0; color: var(--lo-text); }
+  </style>
+</head>
+<body>
+  <script>window.LIGHT_ORGANIC_CONFIG = { appName: "Snake Bridge · Controle PC", statusText: "Ponte Local" };</script>
+  <main class="page-wrap">
+    <nav class="lo-breadcrumb" aria-label="Caminho">
+      <a href="./index.html">Central de Comando</a>
+      <span>/</span>
+      <span>Snake Bridge</span>
+    </nav>
+
+    <section class="hero-card">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="lo-badge is-sage">Notebook Local</span>
+        <span class="lo-badge">Windows · iPhone 13 · Galaxy Tab S7 FE</span>
+      </div>
+      <h1>Snake Bridge (Controle Remoto Multi-Dispositivos)</h1>
+      <p>Ponte segura via Tailscale e rede local para enviar/receber arquivos, disparar atalhos e controlar o Notebook Windows a partir do iPhone 13, Galaxy Tab S7 FE ou servidores.</p>
+      <div class="actions">
+        <a class="lo-btn is-primary" href="./ios_shortcuts.html">Abrir Atalhos do iPhone &rarr;</a>
+        <a class="lo-btn" href="./index.html">&larr; Voltar para a Central de Comando</a>
+      </div>
+    </section>
+
+    <section class="lo-card info-card">
+      <h2>Como Iniciar no Notebook</h2>
+      <ul>
+        <li>Clique no atalho <strong>Ligar Snake Bridge</strong> na Área de Trabalho.</li>
+        <li>Diretório: <code class="lo-mono">Projeto_Snake\03_Oracle_Projetos_PM2\snake-bridge</code></li>
+      </ul>
+      <pre>python "C:\Users\mathe\Desktop\Projeto_Snake\03_Oracle_Projetos_PM2\snake-bridge\snake_bridge.py"</pre>
+    </section>
+  </main>
+  <script src="./design-system/light-organic-shell.js?v=2"></script>
+</body>
+</html>
