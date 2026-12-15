@@ -147,6 +147,18 @@
       "status": "ready"
     },
     {
+      "id": "central-rede-mercusys",
+      "name": "Central de Rede & Roteador MR60X",
+      "role": "Wi-Fi 6, Portas em Uso, Tráfego & Scanner LAN",
+      "host": "Notebook Local",
+      "pretty_url": "notebook.local / rede-mr60x",
+      "description": "Telemetria em tempo real do roteador Mercusys MR60X via terminal, consumo por aparelho, portas UPnP/NAT abertas, todas as portas TCP/UDP do PC e scanner LAN.",
+      "url": "http://localhost:8006/",
+      "category": "Servidores & Infraestrutura",
+      "icon": "wifi",
+      "status": "ready"
+    },
+    {
       "id": "omniroute",
       "name": "OmniRoute IA Gateway",
       "role": "Roteador Central de Todas as IAs",
