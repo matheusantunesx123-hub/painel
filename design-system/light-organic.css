@@ -4,89 +4,89 @@
    Fontes: Manrope (Display) + Inter (UI) + Geist Mono (Técnico)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 
 /* === SNAKE_ACTIVE_TOKENS_START === */
 :root {
-  --snake-theme-id: "obsidian-signal";
-  --snake-theme-label: "OBSIDIAN SIGNAL";
+  --snake-theme-id: "aovix-emerald";
+  --snake-theme-label: "AOVIX EMERALD";
   --lo-color-scheme: dark;
-  --lo-grain-opacity: 0.024;
+  --lo-grain-opacity: 0.016;
 
-  /* Superfícies & Fundo */
-  --lo-bg: #0A0C0B;
-  --lo-surface: #131715;
-  --lo-surface-2: #181D1B;
-  --lo-surface-hover: #1E2421;
-  --lo-selection: rgba(46, 158, 102, 0.14);
-  --lo-selection-border: rgba(46, 158, 102, 0.34);
-  --lo-topbar-bg: rgba(14, 17, 16, 0.88);
-  --lo-backdrop: rgba(4, 6, 5, 0.72);
-  --lo-skeleton-mid: #1E2421;
+  /* Superfícies & Fundo (Preto Puro Aovix + Elevações Sutis) */
+  --lo-bg: #000000;
+  --lo-surface: #0A0C0B;
+  --lo-surface-2: #111513;
+  --lo-surface-hover: #171D1A;
+  --lo-selection: rgba(46, 158, 102, 0.16);
+  --lo-selection-border: rgba(106, 210, 156, 0.38);
+  --lo-topbar-bg: rgba(0, 0, 0, 0.84);
+  --lo-backdrop: rgba(0, 0, 0, 0.80);
+  --lo-skeleton-mid: #141917;
 
   /* Acento Botânico Esmeralda */
   --lo-accent: #2E9E66;
   --lo-accent-hover: #37B274;
   --lo-accent-strong: #6AD29C;
   --lo-accent-text: #6AD29C;
-  --lo-accent-soft: rgba(46, 158, 102, 0.12);
-  --lo-accent-fg: #07120C;
-  --lo-focus-ring: rgba(46, 158, 102, 0.25);
-  --lo-brand-grad-1: #2E9E66;
-  --lo-brand-grad-2: #1F7A4D;
-  --lo-brand-shadow: rgba(46, 158, 102, 0.28);
+  --lo-accent-soft: rgba(46, 158, 102, 0.14);
+  --lo-accent-fg: #030A06;
+  --lo-focus-ring: rgba(106, 210, 156, 0.28);
+  --lo-brand-grad-1: #6AD29C;
+  --lo-brand-grad-2: #2E9E66;
+  --lo-brand-shadow: rgba(46, 158, 102, 0.34);
 
-  /* Tipografia & Hierarquia de Texto */
-  --lo-text: #F0F2F0;
-  --lo-text-secondary: #9CA6A0;
-  --lo-text-muted: #68736D;
+  /* Tipografia & Hierarquia de Texto (Alto Contraste Editorial) */
+  --lo-text: #FFFFFF;
+  --lo-text-secondary: #9A9A9E;
+  --lo-text-muted: #71717A;
 
-  /* Bordas & Divisores Sutis */
-  --lo-border: rgba(240, 242, 240, 0.08);
-  --lo-border-strong: rgba(240, 242, 240, 0.16);
-  --lo-divider: rgba(240, 242, 240, 0.068);
+  /* Bordas & Divisores Hairline (Estilo Aovix) */
+  --lo-border: rgba(255, 255, 255, 0.12);
+  --lo-border-strong: rgba(255, 255, 255, 0.24);
+  --lo-divider: rgba(255, 255, 255, 0.08);
 
   /* Estados Semânticos */
   --lo-success: #34B374;
   --lo-success-bg: rgba(52, 179, 116, 0.12);
-  --lo-success-border: rgba(52, 179, 116, 0.28);
+  --lo-success-border: rgba(52, 179, 116, 0.30);
 
   --lo-warning: #DDA03B;
   --lo-warning-bg: rgba(221, 160, 59, 0.12);
-  --lo-warning-border: rgba(221, 160, 59, 0.28);
+  --lo-warning-border: rgba(221, 160, 59, 0.30);
 
   --lo-danger: #DF6464;
   --lo-danger-bg: rgba(223, 100, 100, 0.12);
-  --lo-danger-border: rgba(223, 100, 100, 0.28);
+  --lo-danger-border: rgba(223, 100, 100, 0.30);
 
   --lo-info: #6298C8;
   --lo-info-bg: rgba(98, 152, 200, 0.12);
-  --lo-info-border: rgba(98, 152, 200, 0.28);
+  --lo-info-border: rgba(98, 152, 200, 0.30);
 
-  /* Tipografia */
-  --lo-font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --lo-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Tipografia Geométrica (Google Sans Flex + Inter + Geist Mono) */
+  --lo-font-display: 'Google Sans Flex', 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --lo-font-sans: 'Inter', 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --lo-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --lo-text-xs: 0.75rem;
-  --lo-text-sm: 0.84rem;
+  --lo-text-sm: 0.875rem;
   --lo-text-base: 0.9375rem;
-  --lo-text-lg: 1.0625rem;
+  --lo-text-lg: 1.125rem;
   --lo-text-xl: 1.25rem;
-  --lo-text-2xl: 1.55rem;
+  --lo-text-2xl: 1.5rem;
 
   /* Raios */
   --lo-radius-xs: 8px;
   --lo-radius-sm: 12px;
-  --lo-radius-md: 14px;
-  --lo-radius-lg: 18px;
+  --lo-radius-md: 16px;
+  --lo-radius-lg: 20px;
   --lo-radius-pill: 999px;
 
   /* Sombras */
-  --lo-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --lo-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.34), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
-  --lo-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.44), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
-  --lo-shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --lo-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --lo-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --lo-shadow-md: 0 12px 36px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --lo-shadow-lg: 0 24px 68px rgba(0, 0, 0, 0.80), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
 
   /* Espaçamento e composição de interfaces */
   --lo-space-1: 4px;
@@ -96,48 +96,55 @@
   --lo-space-6: 24px;
   --lo-space-8: 32px;
   --lo-content-gutter: clamp(16px, 2.4vw, 32px);
-  --lo-card-padding: 18px;
-  --lo-section-gap: 24px;
+  --lo-card-padding: 20px;
+  --lo-section-gap: 28px;
 
   /* Layout & Movimento */
-  --lo-topbar-h: 58px;
+  --lo-topbar-h: 64px;
   --lo-sidebar-w: 256px;
   --lo-sidebar-collapsed-w: 72px;
   --lo-container-max: 1320px;
   --lo-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --lo-dur-fast: 140ms;
-  --lo-dur-base: 210ms;
-  --lo-dur-slow: 250ms;
+  --lo-dur-base: 220ms;
+  --lo-dur-slow: 320ms;
 
-  /* Bento-Glass & Ambient Aura (Obsidian Signal v2.1) */
+  /* Bento-Glass & Ambient Aura (Aovix Emerald) */
   --lo-ambient-glow:
-    radial-gradient(ellipse 72% 46% at 14% -4%, rgba(46, 158, 102, 0.16), transparent 64%),
-    radial-gradient(ellipse 56% 38% at 88% 6%, rgba(106, 210, 156, 0.08), transparent 60%);
-  --lo-glass-bg: rgba(19, 23, 21, 0.74);
-  --lo-glass-border: rgba(240, 242, 240, 0.095);
-  --lo-glass-highlight: rgba(255, 255, 255, 0.05);
-  --lo-glow-emerald: 0 0 28px rgba(46, 158, 102, 0.16), 0 12px 32px rgba(0, 0, 0, 0.45);
+    radial-gradient(ellipse 68% 44% at 50% -6%, rgba(46, 158, 102, 0.18), transparent 64%),
+    radial-gradient(ellipse 46% 32% at 84% 12%, rgba(106, 210, 156, 0.08), transparent 60%);
+  --lo-glass-bg: rgba(10, 12, 11, 0.72);
+  --lo-glass-border: rgba(255, 255, 255, 0.14);
+  --lo-glass-highlight: rgba(255, 255, 255, 0.06);
+  --lo-glow-emerald: 0 0 36px rgba(46, 158, 102, 0.22), 0 14px 38px rgba(0, 0, 0, 0.65);
 
-  /* Tokens Espelhados Obsidian Signal (--os-*) para Apps Nativos como WhatsApp Hub */
-  --os-canvas: #0A0C0B;
-  --os-base: #0E1110;
-  --os-surface: #131715;
-  --os-elevated: #181D1B;
-  --os-hover: #1E2421;
-  --os-active: #232B27;
+  /* Superfícies de Contraste Stark (Seções Claras Alternadas estilo Aovix) */
+  --lo-contrast-bg: #FFFFFF;
+  --lo-contrast-surface: #F7F7F8;
+  --lo-contrast-text: #050505;
+  --lo-contrast-muted: #71717A;
+  --lo-contrast-border: rgba(0, 0, 0, 0.10);
+
+  /* Tokens Espelhados (--os-*) para Apps Nativos como WhatsApp Hub */
+  --os-canvas: #000000;
+  --os-base: #060807;
+  --os-surface: #0A0C0B;
+  --os-elevated: #111513;
+  --os-hover: #171D1A;
+  --os-active: #1D2521;
   --os-accent: #2E9E66;
   --os-accent-hover: #37B274;
   --os-accent-pressed: #268655;
   --os-accent-text: #6AD29C;
-  --os-accent-soft: rgba(46, 158, 102, 0.12);
-  --os-accent-ring: rgba(46, 158, 102, 0.34);
-  --os-text: #F0F2F0;
-  --os-text-secondary: #9CA6A0;
-  --os-text-tertiary: #68736D;
-  --os-text-inverse: #07120C;
-  --os-hairline: rgba(240, 242, 240, 0.068);
-  --os-hairline-strong: rgba(240, 242, 240, 0.13);
-  --os-hairline-accent: rgba(46, 158, 102, 0.28);
+  --os-accent-soft: rgba(46, 158, 102, 0.14);
+  --os-accent-ring: rgba(106, 210, 156, 0.34);
+  --os-text: #FFFFFF;
+  --os-text-secondary: #9A9A9E;
+  --os-text-tertiary: #71717A;
+  --os-text-inverse: #030A06;
+  --os-hairline: rgba(255, 255, 255, 0.09);
+  --os-hairline-strong: rgba(255, 255, 255, 0.18);
+  --os-hairline-accent: rgba(106, 210, 156, 0.32);
   --os-ok: #34B374;
   --os-ok-bg: rgba(52, 179, 116, 0.12);
   --os-warn: #DDA03B;
@@ -1071,4 +1078,144 @@ body::before {
   font-weight: 700;
   color: var(--lo-text);
   font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   AOVIX EMERALD — Componentes Editoriais Cyber-Minimalistas Compartilhados
+   ========================================================================== */
+.aovix-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--lo-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--lo-text);
+  font-family: var(--lo-font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.aovix-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lo-accent-strong);
+  box-shadow: 0 0 12px var(--lo-accent-strong);
+  animation: aovixPulse 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes aovixPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.84); }
+}
+
+.aovix-wordmark {
+  font-family: var(--lo-font-display);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  background: linear-gradient(180deg, #E8F5EE 0%, #9EE3BF 46%, rgba(46, 158, 102, 0.22) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+.aovix-glass-chip {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(10, 12, 11, 0.82) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #FFFFFF;
+  font-family: var(--lo-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--lo-dur-fast) var(--lo-ease), border-color var(--lo-dur-fast) var(--lo-ease), box-shadow var(--lo-dur-fast) var(--lo-ease);
+}
+
+.aovix-glass-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--lo-accent-strong);
+  box-shadow: 0 8px 26px rgba(46, 158, 102, 0.26);
+}
+
+.aovix-glass-chip::before,
+.aovix-glass-chip::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 3px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.72) 1px, transparent 1.2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.72) 1px, transparent 1.2px);
+  background-position: left center, right center;
+  background-size: 3px 3px;
+  background-repeat: no-repeat;
+}
+
+.aovix-glass-chip::before { top: 6px; }
+.aovix-glass-chip::after { bottom: 6px; }
+
+.aovix-btn-pill {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--lo-radius-pill);
+  border: 1px solid var(--lo-border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--lo-text);
+  font-family: var(--lo-font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--lo-dur-fast) var(--lo-ease), background var(--lo-dur-fast) var(--lo-ease), border-color var(--lo-dur-fast) var(--lo-ease), box-shadow var(--lo-dur-fast) var(--lo-ease);
+}
+
+.aovix-btn-pill:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.aovix-btn-pill.is-emerald {
+  background: var(--lo-accent);
+  border-color: var(--lo-accent);
+  color: var(--lo-accent-fg);
+  font-weight: 600;
+  box-shadow: 0 0 24px rgba(46, 158, 102, 0.35);
+}
+
+.aovix-btn-pill.is-emerald:hover {
+  background: var(--lo-accent-hover);
+  border-color: var(--lo-accent-hover);
+  box-shadow: 0 0 32px rgba(106, 210, 156, 0.45);
+}
+
+.aovix-contrast-band {
+  background: var(--lo-contrast-bg, #FFFFFF);
+  color: var(--lo-contrast-text, #050505);
+  border-radius: var(--lo-radius-lg);
+  border: 1px solid var(--lo-contrast-border, rgba(0, 0, 0, 0.10));
 }

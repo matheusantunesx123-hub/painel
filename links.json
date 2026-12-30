@@ -109,6 +109,18 @@
       "status": "ready"
     },
     {
+      "id": "debian-lab-dash",
+      "name": "Lab Dash (Painel Homelab Debian)",
+      "role": "Painel Unificado de Serviços & Métricas",
+      "host": "Servidor Debian",
+      "pretty_url": "matheusserver / lab",
+      "description": "Interface unificada em pt-BR (Obsidian Signal) para acessar serviços, widgets de hardware, uptime e rede do servidor Debian.",
+      "url": "http://100.112.218.88/lab",
+      "category": "Servidores & Infraestrutura",
+      "icon": "server",
+      "status": "ready"
+    },
+    {
       "id": "debian-dozzle",
       "name": "Dozzle (Logs ao Vivo do Debian)",
       "role": "Ver Erros e Mensagens dos Containers",
