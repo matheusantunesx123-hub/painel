@@ -112,6 +112,16 @@
       keywords: "rede wifi roteador ping portas omninet"
     },
     {
+      id: "central-rede-mercusys",
+      name: "Central de Rede & MR60X",
+      desc: "Wi-Fi 6, portas TCP/UDP em uso, UPnP e tráfego ao vivo",
+      url: "http://localhost:8006/",
+      cat: "Infraestrutura",
+      host: "Notebook Local",
+      icon: "wifi",
+      keywords: "rede wifi mercusys mr60x roteador portas tcp udp upnp speedtest dns"
+    },
+    {
       id: "adguard",
       name: "AdGuard Home DNS",
       desc: "Bloqueador de anúncios e DNS local",

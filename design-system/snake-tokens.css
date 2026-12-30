@@ -89,6 +89,17 @@
   --lo-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.44), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
   --lo-shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
 
+  /* Espaçamento e composição de interfaces */
+  --lo-space-1: 4px;
+  --lo-space-2: 8px;
+  --lo-space-3: 12px;
+  --lo-space-4: 16px;
+  --lo-space-6: 24px;
+  --lo-space-8: 32px;
+  --lo-content-gutter: clamp(16px, 2.4vw, 32px);
+  --lo-card-padding: 18px;
+  --lo-section-gap: 24px;
+
   /* Layout & Movimento */
   --lo-topbar-h: 58px;
   --lo-sidebar-w: 256px;
@@ -98,6 +109,15 @@
   --lo-dur-fast: 140ms;
   --lo-dur-base: 210ms;
   --lo-dur-slow: 250ms;
+
+  /* Bento-Glass & Ambient Aura (Obsidian Signal v2.1) */
+  --lo-ambient-glow:
+    radial-gradient(ellipse 72% 46% at 14% -4%, rgba(46, 158, 102, 0.16), transparent 64%),
+    radial-gradient(ellipse 56% 38% at 88% 6%, rgba(106, 210, 156, 0.08), transparent 60%);
+  --lo-glass-bg: rgba(19, 23, 21, 0.74);
+  --lo-glass-border: rgba(240, 242, 240, 0.095);
+  --lo-glass-highlight: rgba(255, 255, 255, 0.05);
+  --lo-glow-emerald: 0 0 28px rgba(46, 158, 102, 0.16), 0 12px 32px rgba(0, 0, 0, 0.45);
 
   /* Tokens Espelhados Obsidian Signal (--os-*) para Apps Nativos como WhatsApp Hub */
   --os-canvas: #0A0C0B;

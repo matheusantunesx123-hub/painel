@@ -88,6 +88,17 @@
   --lo-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.44), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
   --lo-shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
 
+  /* Espaçamento e composição de interfaces */
+  --lo-space-1: 4px;
+  --lo-space-2: 8px;
+  --lo-space-3: 12px;
+  --lo-space-4: 16px;
+  --lo-space-6: 24px;
+  --lo-space-8: 32px;
+  --lo-content-gutter: clamp(16px, 2.4vw, 32px);
+  --lo-card-padding: 18px;
+  --lo-section-gap: 24px;
+
   /* Layout & Movimento */
   --lo-topbar-h: 58px;
   --lo-sidebar-w: 256px;
@@ -97,6 +108,15 @@
   --lo-dur-fast: 140ms;
   --lo-dur-base: 210ms;
   --lo-dur-slow: 250ms;
+
+  /* Bento-Glass & Ambient Aura (Obsidian Signal v2.1) */
+  --lo-ambient-glow:
+    radial-gradient(ellipse 72% 46% at 14% -4%, rgba(46, 158, 102, 0.16), transparent 64%),
+    radial-gradient(ellipse 56% 38% at 88% 6%, rgba(106, 210, 156, 0.08), transparent 60%);
+  --lo-glass-bg: rgba(19, 23, 21, 0.74);
+  --lo-glass-border: rgba(240, 242, 240, 0.095);
+  --lo-glass-highlight: rgba(255, 255, 255, 0.05);
+  --lo-glow-emerald: 0 0 28px rgba(46, 158, 102, 0.16), 0 12px 32px rgba(0, 0, 0, 0.45);
 
   /* Tokens Espelhados Obsidian Signal (--os-*) para Apps Nativos como WhatsApp Hub */
   --os-canvas: #0A0C0B;
@@ -149,6 +169,8 @@ html {
 
 body {
   background-color: var(--lo-bg);
+  background-image: var(--lo-ambient-glow, none);
+  background-attachment: fixed;
   color: var(--lo-text);
   position: relative;
 }
@@ -739,7 +761,7 @@ body::before {
   background: var(--lo-surface);
   border: 1px solid var(--lo-border);
   border-radius: var(--lo-radius-md);
-  padding: 18px;
+  padding: var(--lo-card-padding, 18px);
   box-shadow: var(--lo-shadow-sm);
   transition: border-color var(--lo-dur-fast) var(--lo-ease), box-shadow var(--lo-dur-fast) var(--lo-ease), transform var(--lo-dur-fast) var(--lo-ease);
 }
@@ -971,4 +993,82 @@ body::before {
   .lo-launcher-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Composição compartilhada para páginas de visão geral. */
+.lo-workspace {
+  width: 100%;
+  max-width: var(--lo-container-max);
+  margin-inline: auto;
+  padding-inline: var(--lo-content-gutter, 16px);
+}
+.lo-section-stack {
+  display: grid;
+  gap: var(--lo-section-gap, 24px);
+}
+.lo-responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--lo-space-3, 12px);
+}
+
+/* Bento-Glass Components (Obsidian Signal v2.1) */
+.lo-bento-card {
+  background: var(--lo-glass-bg, var(--lo-surface));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--lo-glass-border, var(--lo-border));
+  border-radius: var(--lo-radius-lg);
+  box-shadow: var(--lo-shadow-sm), inset 0 1px 0 var(--lo-glass-highlight, transparent);
+  transition: border-color var(--lo-dur-fast) var(--lo-ease), box-shadow var(--lo-dur-base) var(--lo-ease), transform var(--lo-dur-fast) var(--lo-ease);
+}
+.lo-bento-card:hover {
+  border-color: var(--lo-selection-border);
+  box-shadow: var(--lo-glow-emerald, var(--lo-shadow-md)), inset 0 1px 0 var(--lo-glass-highlight, transparent);
+}
+.lo-orb-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, var(--lo-accent-strong), var(--lo-accent));
+  color: var(--lo-accent-fg);
+  box-shadow: 0 0 22px rgba(46, 158, 102, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.lo-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(240, 242, 240, 0.08);
+  overflow: hidden;
+}
+.lo-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lo-accent), var(--lo-accent-strong));
+  box-shadow: 0 0 10px rgba(106, 210, 156, 0.4);
+  transition: width 360ms var(--lo-ease);
+}
+.lo-gauge-ring {
+  width: 58px;
+  height: 58px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.lo-gauge-ring svg {
+  transform: rotate(-90deg);
+}
+.lo-gauge-ring .lo-gauge-val {
+  position: absolute;
+  font-family: var(--lo-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--lo-text);
+  font-variant-numeric: tabular-nums;
 }

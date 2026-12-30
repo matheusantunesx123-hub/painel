@@ -1,6 +1,16 @@
 {
   "title": "Projeto Snake · Área de Comando Unificada",
   "subtitle": "Endereços limpos e entendíveis em Português: saiba exatamente o que cada painel faz e onde roda",
+  "visual_areas": {
+    "Centrais de Comando": "Core",
+    "IA, Chat & Agentes": "Sistemas",
+    "IA & Agentes": "Sistemas",
+    "Casa Inteligente & IoT": "Sistemas",
+    "Nuvem, Notas & Finanças": "Aplicações",
+    "Sites Públicos & Portfólio": "Aplicações",
+    "Servidores & Infraestrutura": "Infraestrutura",
+    "Servidores, Rede & Automação": "Infraestrutura"
+  },
   "links": [
     {
       "id": "painel-oracle",
@@ -48,18 +58,6 @@
       "url": "https://cofre.157-151-15-149.sslip.io/",
       "category": "Servidores & Infraestrutura",
       "icon": "server",
-      "status": "ready"
-    },
-    {
-      "id": "n8n",
-      "name": "n8n Automações (Nuvem Oracle)",
-      "role": "Fluxos Automáticos e Webhooks Externos",
-      "host": "VPS Oracle",
-      "pretty_url": "snake.cloud / automacoes",
-      "description": "Conecta diferentes aplicativos e webhooks públicos na internet usando fluxos visuais de blocos na VPS Oracle.",
-      "url": "https://n8n.157-151-15-149.sslip.io/",
-      "category": "Servidores & Infraestrutura",
-      "icon": "workflow",
       "status": "ready"
     },
     {
@@ -147,27 +145,15 @@
       "status": "ready"
     },
     {
-      "id": "omniroute",
-      "name": "OmniRoute IA Gateway",
-      "role": "Roteador Central de Todas as IAs",
-      "host": "VPS Oracle",
-      "pretty_url": "snake.cloud / ia",
-      "description": "Cérebro de IA na nuvem que junta Gemini, OpenRouter, Groq e DeepSeek num único lugar com troca automática quando a cota de uma IA acaba.",
-      "url": "https://ai.157-151-15-149.sslip.io/",
-      "category": "IA, Chat & Agentes",
-      "icon": "brain",
-      "status": "ready"
-    },
-    {
-      "id": "antigravity-chat",
-      "name": "Antigravity Chat Web",
-      "role": "Chat com Conversas e Memórias IA",
-      "host": "VPS Oracle",
-      "pretty_url": "snake.cloud / chat",
-      "description": "Chat web particular (protegido por biometria) para conversar com o OmniRoute e consultar todo o histórico e memória do Antigravity.",
-      "url": "https://chat.157-151-15-149.sslip.io/",
-      "category": "IA, Chat & Agentes",
-      "icon": "brain",
+      "id": "central-rede-mercusys",
+      "name": "Central de Rede & Roteador MR60X",
+      "role": "Wi-Fi 6, Portas em Uso, Tráfego & Scanner LAN",
+      "host": "Notebook Local",
+      "pretty_url": "notebook.local / rede-mr60x",
+      "description": "Telemetria em tempo real do roteador Mercusys MR60X via terminal, consumo por aparelho, portas UPnP/NAT abertas, todas as portas TCP/UDP do PC e scanner LAN.",
+      "url": "http://localhost:8006/",
+      "category": "Servidores & Infraestrutura",
+      "icon": "wifi",
       "status": "ready"
     },
     {
@@ -207,30 +193,6 @@
       "status": "ready"
     },
     {
-      "id": "jarvis-voice",
-      "name": "Jarvis Voz & Servidor Mi Box",
-      "role": "Assistente de Voz da Sala (TV Box)",
-      "host": "VPS Oracle",
-      "pretty_url": "snake.cloud / voz",
-      "description": "Assistente de voz conectado à Mi Box da sala, com geração de fala natural (Edge TTS) e comandos para a casa inteligente.",
-      "url": "https://voice.157-151-15-149.sslip.io/",
-      "category": "IA, Chat & Agentes",
-      "icon": "brain",
-      "status": "ready"
-    },
-    {
-      "id": "artemis-mobile",
-      "name": "Artemis Mobile (Automação Android)",
-      "role": "Controla e Testa o Celular com IA",
-      "host": "Notebook Local",
-      "pretty_url": "notebook.local / artemis-celular",
-      "description": "Painel em português onde você digita o que quer fazer no celular Android (via USB/ADB) e a IA executa cada passo.",
-      "url": "http://localhost:8000/",
-      "category": "IA, Chat & Agentes",
-      "icon": "smartphone",
-      "status": "ready"
-    },
-    {
       "id": "debian-browser-use",
       "name": "BrowserUse Studio v2.0 (Agente Web)",
       "role": "Robô que Navega em Sites 24h",
@@ -264,6 +226,30 @@
       "url": "https://ha.157-151-15-149.sslip.io/",
       "category": "Casa Inteligente & IoT",
       "icon": "home",
+      "status": "ready"
+    },
+    {
+      "id": "home-assistant-casa",
+      "name": "Home Assistant — Casa (Estilo Tuya)",
+      "role": "Dashboard simples: um toque liga/desliga",
+      "host": "VPS Oracle",
+      "pretty_url": "snake.cloud / casa",
+      "description": "Tiles grandes por cômodo, um toque pra ligar/desligar, verde = ligado · cinza = desligado. Fácil de usar como o app Tuya.",
+      "url": "https://ha.157-151-15-149.sslip.io/lovelace/casa/",
+      "category": "Casa Inteligente & IoT",
+      "icon": "home",
+      "status": "ready"
+    },
+    {
+      "id": "vigilancia-varanda",
+      "name": "Vigilância Varanda & Quintal",
+      "role": "Câmera PTZ Multi-Objeto + Refletor Automático",
+      "host": "Notebook Local",
+      "pretty_url": "snake.cloud / varanda",
+      "description": "Segue automaticamente todos os objetos no quintal (bloqueando dentro de casa) e acende o Refletor por 2 minutos ao detectar movimento.",
+      "url": "https://varanda.157-151-15-149.sslip.io/",
+      "category": "Casa Inteligente & IoT",
+      "icon": "video",
       "status": "ready"
     },
     {
@@ -315,18 +301,6 @@
       "status": "ready"
     },
     {
-      "id": "filebrowser-vps",
-      "name": "FileBrowser (Arquivos da VPS Oracle)",
-      "role": "Gerenciador Web de Arquivos da VPS",
-      "host": "VPS Oracle",
-      "pretty_url": "snake.cloud / arquivos",
-      "description": "Gerencia arquivos da VPS Oracle pelo navegador (está rodando na porta 3338, sem rota TLS ativa no Caddy).",
-      "url": "https://arquivos.157-151-15-149.sslip.io/",
-      "category": "Nuvem, Notas & Finanças",
-      "icon": "server",
-      "status": "ready"
-    },
-    {
       "id": "debian-syncthing",
       "name": "Syncthing · Sincronização Celular",
       "role": "Sync P2P Automático do Android",
@@ -336,42 +310,6 @@
       "url": "http://100.112.218.88:8384/",
       "category": "Nuvem, Notas & Finanças",
       "icon": "smartphone",
-      "status": "ready"
-    },
-    {
-      "id": "bot-gastos-telegram",
-      "name": "Painel & Bot de Gastos (@OrgfinanceiraBot)",
-      "role": "Controle Financeiro Pessoal D1 SQL",
-      "host": "Cloudflare Edge",
-      "pretty_url": "snake.cloud / gastos",
-      "description": "Registra despesas pessoais pelo Telegram e salva no banco de dados Cloudflare D1 para acompanhar suas metas financeiras.",
-      "url": "https://bot-gastos-telegram.bot-gastos-telegram.workers.dev/",
-      "category": "Nuvem, Notas & Finanças",
-      "icon": "cloud",
-      "status": "ready"
-    },
-    {
-      "id": "debian-siyuan",
-      "name": "SiYuan Notes (Caderno & Segunda Mente)",
-      "role": "Anotações, Resumos, Tabelas e Mapas",
-      "host": "Servidor Debian",
-      "pretty_url": "matheusserver / notas",
-      "description": "Aplicativo completo de notas estilo Notion/Obsidian rodando no servidor Debian para organizar estudos, faculdade e documentos.",
-      "url": "http://100.112.218.88/notas",
-      "category": "Nuvem, Notas & Finanças",
-      "icon": "globe",
-      "status": "ready"
-    },
-    {
-      "id": "debian-siyuan-hub",
-      "name": "SiYuan Snake Hub & Configurações",
-      "role": "Super-Painel Integrado PWA",
-      "host": "Servidor Debian",
-      "pretty_url": "matheusserver / hub",
-      "description": "Central unificada que junta Home Assistant, MQTT, Servidores, E-mails IA, Nubank, Inventário IoT, OmniRoute e configurações num único painel.",
-      "url": "http://100.112.218.88/hub",
-      "category": "Nuvem, Notas & Finanças",
-      "icon": "server",
       "status": "ready"
     },
     {
@@ -394,18 +332,6 @@
       "pretty_url": "snake.web / portfolio",
       "description": "Página oficial de portfólio apresentando projetos de engenharia, automação, servidores e desenvolvimento web.",
       "url": "https://matheusantunesx123-hub.github.io/Site-Pessoal/",
-      "category": "Sites Públicos & Portfólio",
-      "icon": "globe",
-      "status": "ready"
-    },
-    {
-      "id": "site-progweb-2026",
-      "name": "Site Pessoal · Programação Web 2026",
-      "role": "Portal Acadêmico e Diário Web",
-      "host": "GitHub Web",
-      "pretty_url": "snake.web / site-progweb",
-      "description": "Site completo da disciplina de Programação Web com projetos práticos, diário interativo e integração com o Spotify.",
-      "url": "https://matheusantunesx123-hub.github.io/Site-Pessoal-ProgWeb-2026/",
       "category": "Sites Públicos & Portfólio",
       "icon": "globe",
       "status": "ready"
@@ -435,15 +361,36 @@
       "status": "ready"
     },
     {
-      "id": "projeto-lumen",
-      "name": "Plataforma LUMEN (Saúde Mental)",
-      "role": "Sistema Web PHP + MySQL",
-      "host": "Servidor Debian",
-      "pretty_url": "snake.web / lumen",
-      "description": "Aplicação web completa de apoio à saúde mental hospedada no servidor Debian (porta 8085) com endereço público via Cloudflare Pages.",
-      "url": "https://projeto-lumen.pages.dev/",
-      "category": "Sites Públicos & Portfólio",
-      "icon": "globe",
+      "id": "bot-cloud-agent",
+      "name": "Bot Cloud Agent (@Aliexpress20_Bot)",
+      "role": "Bot DevOps & Catálogo 90 Sensores",
+      "host": "VPS Oracle",
+      "description": "Seu bot no Telegram que controla a VPS Oracle por mensagem, conversa com a IA da nuvem e consulta preços dos 90 sensores e módulos Arduino/ESP32.",
+      "url": "https://t.me/Aliexpress20_Bot",
+      "category": "IA & Agentes",
+      "icon": "brain",
+      "status": "ready"
+    },
+    {
+      "id": "snake-bridge",
+      "name": "Snake Bridge (Controle Remoto do PC)",
+      "role": "Controlar Notebook/iPhone/Tablet",
+      "host": "Notebook Local",
+      "description": "Ponte que permite transferir arquivos e enviar comandos entre seu Notebook Windows, iPhone, Tablet Galaxy Tab S7 FE e servidores.",
+      "url": "file:///C:/Users/mathe/Desktop/Projeto_Snake/03_Oracle_Projetos_PM2/snake-bridge/PAINEL.md",
+      "category": "Servidores, Rede & Automação",
+      "icon": "smartphone",
+      "status": "ready"
+    },
+    {
+      "id": "whatsapp-hub",
+      "name": "Whatsapp Hub",
+      "role": "Módulo VPS Oracle",
+      "host": "VPS Oracle",
+      "description": "Módulo integrado na VPS Oracle (whatsapp-hub).",
+      "url": "file:///C:/Users/mathe/Desktop/Projeto_Snake/03_Oracle_Projetos_PM2/whatsapp-hub/PAINEL.md",
+      "category": "Servidores, Rede & Automação",
+      "icon": "server",
       "status": "ready"
     }
   ]
