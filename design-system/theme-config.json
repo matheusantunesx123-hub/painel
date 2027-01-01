@@ -1,11 +1,12 @@
 {
-  "active_theme": "obsidian-signal",
-  "theme_display_name": "Obsidian Signal",
+  "active_theme": "aovix-emerald",
+  "theme_display_name": "Aovix Emerald",
   "version": "2.0.0",
-  "cache_bust": "3",
+  "cache_bust": "4",
   "cdn_base": "https://matheusantunesx123-hub.github.io/painel/design-system",
   "presets": [
     "obsidian-signal",
-    "light-organic"
+    "light-organic",
+    "aovix-emerald"
   ]
 }
