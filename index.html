@@ -151,9 +151,11 @@
       cursor: pointer;
     }
     .workspace-shortcuts button:hover,
-    .workspace-shortcuts button:focus-visible {
+    .workspace-shortcuts button:focus-visible,
+    .workspace-shortcuts button.is-active {
       color: var(--lo-accent-text);
       border-color: var(--lo-selection-border);
+      background: var(--lo-selection);
     }
     .cat-area-label {
       color: var(--lo-accent-text);
@@ -1060,10 +1062,12 @@
       </div>
 
       <nav class="workspace-shortcuts" aria-label="Áreas do ecossistema">
-        <button type="button" data-short-category="Todas">Todos os módulos</button>
+        <button type="button" class="is-active" data-short-category="Todas">Todos os módulos</button>
+        <button type="button" data-short-category="Centrais de Comando">Centrais-Mestre</button>
         <button type="button" data-short-category="Servidores &amp; Infraestrutura">Infraestrutura</button>
         <button type="button" data-short-category="IA, Chat &amp; Agentes">IA e agentes</button>
         <button type="button" data-short-category="Casa Inteligente &amp; IoT">Casa e IoT</button>
+        <button type="button" data-short-category="Nuvem, Notas &amp; Finanças">Nuvem &amp; Notas</button>
         <button type="button" data-short-category="Sites Públicos &amp; Portfólio">Aplicações públicas</button>
       </nav>
 
@@ -1146,9 +1150,10 @@
       <section class="favorites-bar" id="favorites-section" aria-label="Acesso rápido aos favoritos">
         <div class="section-head">
           <div>
-            <h2>Favoritos Fixados</h2>
-            <p>Clique na estrela de qualquer painel abaixo para fixar ou remover aqui</p>
+            <h2>Acesso Rápido · Favoritos Fixados</h2>
+            <p>Atalhos principais sempre à mão — clique na ★ de qualquer painel abaixo para fixar ou remover</p>
           </div>
+          <button type="button" class="mini-act" id="btn-reset-favs" title="Restaurar favoritos padrão">Restaurar padrão</button>
         </div>
         <div class="fav-strip" id="fav-strip"></div>
       </section>
@@ -1233,9 +1238,20 @@
 
   <script>
     const STORAGE_KEY = "lo_central_custom_links_v1";
-    const FAV_KEY = "lo_central_favorites_v1";
+    const FAV_KEY = "lo_central_favorites_v2";
     const VIEW_KEY = "lo_central_view_mode_v1";
-    const DEFAULT_FAVS = ["painel-oracle", "servidor-debian-local", "home-assistant", "omniroute", "antigravity-chat", "whatsapp-intelligence-hub"];
+    const DEFAULT_FAVS = [
+      "painel-oracle",
+      "servidor-debian-local",
+      "snake-cloudflare",
+      "home-assistant",
+      "omniroute",
+      "whatsapp-intelligence-hub",
+      "antigravity-chat",
+      "cli-hub-panel",
+      "workstation-app",
+      "telegram-cloud"
+    ];
 
     const CATEGORY_META = {
       "Centrais de Comando": {
@@ -2032,6 +2048,9 @@
       document.querySelectorAll("[data-nav-cat]").forEach((btn) => {
         btn.classList.toggle("is-active", btn.dataset.navCat === activeCategory);
       });
+      document.querySelectorAll(".workspace-shortcuts [data-short-category]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.shortCategory === activeCategory);
+      });
     }
 
     function renderHostFilters() {
@@ -2307,6 +2326,14 @@
 
     document.getElementById("view-grid").addEventListener("click", () => { viewMode = "grid"; localStorage.setItem(VIEW_KEY, "grid"); render(); });
     document.getElementById("view-table").addEventListener("click", () => { viewMode = "table"; localStorage.setItem(VIEW_KEY, "table"); render(); });
+    const resetFavsBtn = document.getElementById("btn-reset-favs");
+    if (resetFavsBtn) {
+      resetFavsBtn.addEventListener("click", () => {
+        saveFavs(new Set(DEFAULT_FAVS));
+        render();
+        if (window.loToast) window.loToast("Acesso rápido restaurado para o padrão!", "success");
+      });
+    }
 
     const searchInput = document.getElementById("search");
     searchInput.addEventListener("input", render);
